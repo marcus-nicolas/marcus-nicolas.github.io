@@ -3,9 +3,9 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#f3f0e7">
+    <meta name="theme-color" content="#f4f7fc">
     <meta name="description" content="Marcus Andrew Nicolas — UI/UX design and front-end development portfolio.">
-    <title>Marcus Andrew Nicolas — Fieldnotes</title>
+    <title>Marcus Andrew Nicolas — Portfolio</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap" rel="stylesheet">
@@ -142,22 +142,740 @@
         .profile-location { margin-bottom: 16px; }
         .profile-bottom-note { margin-top: 20px; }
       }
+
+      :root {
+        color-scheme: light;
+        --paper: #f4f7fc;
+        --paper-deep: #e9eff8;
+        --ink: #15213a;
+        --ink-soft: #52627b;
+        --muted: #78869c;
+        --line: #d7e1ef;
+        --green: #2459b9;
+        --green-deep: #172a4a;
+        --orange: #2864e8;
+        --yellow: #a9c5fa;
+        --accent: #2864e8;
+        --accent-deep: #174cae;
+        --accent-soft: #e6efff;
+        --surface: #ffffff;
+        --surface-alt: #f8faff;
+        --approach-bg: #14213a;
+        --approach-ink: #f3f6ff;
+        --approach-muted: #bdc9df;
+        --wrap: 1240px;
+      }
+      :root[data-theme="dark"] {
+        color-scheme: dark;
+        --paper: #0e1728;
+        --paper-deep: #14223a;
+        --ink: #edf3ff;
+        --ink-soft: #c3cee2;
+        --muted: #9cacc6;
+        --line: #2d4161;
+        --green: #9dbdff;
+        --green-deep: #091221;
+        --orange: #8db4ff;
+        --yellow: #c4d7ff;
+        --accent: #8db4ff;
+        --accent-deep: #b7ceff;
+        --accent-soft: #1d3152;
+        --surface: #16243b;
+        --surface-alt: #1b2c47;
+        --approach-bg: #091221;
+        --approach-ink: #edf3ff;
+        --approach-muted: #b8c6df;
+      }
+
+      html { scroll-padding-top: 104px; }
+      body {
+        background: var(--paper);
+        color: var(--ink);
+        transition: background-color .25s ease, color .25s ease;
+      }
+      a { text-decoration-thickness: .08em; text-underline-offset: .2em; }
+      :focus-visible { outline-color: var(--accent); }
+      .section-wrap { width: min(var(--wrap), calc(100% - 64px)); }
+
+      .site-header--compact {
+        display: flex;
+        position: sticky;
+        z-index: 50;
+        top: 12px;
+        width: min(1400px, calc(100% - 48px));
+        height: 72px;
+        margin: 12px auto 0;
+        padding: 0 clamp(16px, 2.4vw, 32px);
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        background: var(--surface);
+        box-shadow: 0 12px 36px rgba(18, 38, 72, .08);
+        backdrop-filter: blur(16px);
+      }
+      .wordmark { color: var(--ink); }
+      .wordmark-icon {
+        border: 0;
+        border-radius: 12px;
+        background: var(--accent);
+        color: #fff;
+        font-family: var(--sans);
+        font-weight: 700;
+      }
+      .wordmark-icon span { color: #d7e5ff; }
+      .topbar-note {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        margin: 0;
+        color: var(--muted);
+        font: 9px/1.3 var(--mono);
+        letter-spacing: .06em;
+        text-align: center;
+      }
+      .topbar-note span:first-child { color: var(--accent); }
+      .topbar-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        padding: 12px 17px;
+        border: 0;
+        border-radius: 999px;
+        background: var(--accent);
+        color: #fff;
+        font: 10px/1 var(--mono);
+        letter-spacing: .04em;
+        text-decoration: none;
+        transition: background-color .2s ease, transform .2s ease;
+      }
+      .topbar-link:hover { background: var(--accent-deep); transform: translateY(-2px); }
+      .topbar-link span { color: #fff; }
+      .appearance-toggle {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        min-height: 42px;
+        padding: 0 13px;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        background: var(--surface-alt);
+        color: var(--ink-soft);
+        font: 10px var(--mono);
+        cursor: pointer;
+        transition: border-color .2s ease, color .2s ease, background-color .2s ease;
+      }
+      .appearance-toggle:hover { border-color: var(--accent); color: var(--accent); }
+      .appearance-icon { color: var(--accent); font-size: 15px; }
+
+      .profile-hero {
+        position: relative;
+        display: grid;
+        grid-template-columns: minmax(0, 1.04fr) minmax(340px, .96fr);
+        grid-template-areas: "copy art";
+        align-items: center;
+        gap: clamp(32px, 5vw, 76px);
+        width: min(1400px, calc(100% - 48px));
+        min-height: min(780px, calc(100svh - 120px));
+        margin: 24px auto clamp(76px, 9vw, 120px);
+        padding: clamp(32px, 5vw, 76px);
+        overflow: hidden;
+        border: 1px solid var(--line);
+        border-radius: 36px;
+        background:
+          radial-gradient(circle at 8% 8%, rgba(40, 100, 232, .08), transparent 34%),
+          var(--surface);
+        box-shadow: 0 28px 80px rgba(18, 38, 72, .08);
+      }
+      .profile-copy {
+        grid-area: copy;
+        align-self: center;
+        max-width: 720px;
+        padding: 0;
+        text-align: left;
+      }
+      .profile-hero .profile-copy { text-align: left; }
+      .profile-copy .eyebrow {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        margin-bottom: 20px;
+        color: var(--accent);
+        font: 10px/1.5 var(--mono);
+        letter-spacing: .1em;
+      }
+      .status-dot { background: var(--accent); box-shadow: 0 0 0 5px var(--accent-soft); }
+      .profile-copy h1 {
+        margin: 0 0 22px;
+        color: var(--ink);
+        font-size: clamp(58px, 7.3vw, 104px);
+        line-height: .88;
+        letter-spacing: -.075em;
+      }
+      .profile-copy h1 span { color: var(--accent); }
+      .profile-role {
+        max-width: 54ch;
+        margin: 0 0 20px;
+        color: var(--ink-soft);
+        font-size: clamp(15px, 1.4vw, 19px);
+        line-height: 1.65;
+      }
+      .profile-role span { color: var(--accent); }
+      .profile-copy .hero-intro {
+        max-width: 50ch;
+        margin: 0 0 18px;
+        color: var(--muted);
+        font-size: 15px;
+        line-height: 1.8;
+      }
+      .profile-location {
+        justify-content: flex-start;
+        margin: 0 0 23px;
+        color: var(--ink-soft);
+        font: 11px var(--mono);
+      }
+      .profile-location > span:first-child { color: var(--accent); }
+      .profile-divider { color: var(--line); }
+      .profile-links { justify-content: flex-start; gap: 10px; }
+      .profile-email {
+        min-height: 48px;
+        padding: 0 19px;
+        border: 1px solid var(--accent);
+        border-radius: 13px;
+        background: var(--accent);
+        color: #fff;
+        font-size: 13px;
+        font-weight: 600;
+        text-decoration: none;
+        transition: background-color .2s ease, transform .2s ease, box-shadow .2s ease;
+      }
+      .profile-email:hover {
+        background: var(--accent-deep);
+        box-shadow: 0 9px 22px rgba(40, 100, 232, .2);
+        transform: translateY(-2px);
+      }
+      .profile-social {
+        width: 48px;
+        height: 48px;
+        border: 1px solid var(--line);
+        border-radius: 13px;
+        background: var(--surface);
+        color: var(--ink-soft);
+        transition: border-color .2s ease, color .2s ease, transform .2s ease;
+      }
+      .profile-social:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-2px); }
+      .profile-bottom-note {
+        justify-content: flex-start;
+        gap: 8px;
+        margin-top: 25px;
+      }
+      .profile-bottom-note span {
+        padding: 7px 9px;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        background: var(--surface-alt);
+        color: var(--muted);
+        font: 8px/1.2 var(--mono);
+      }
+      .profile-art {
+        grid-area: art;
+        position: relative;
+        width: 100%;
+        height: auto;
+        min-height: 480px;
+        max-height: 640px;
+        aspect-ratio: 4 / 5;
+        margin: 0;
+        overflow: hidden;
+        isolation: isolate;
+        border: 1px solid var(--line);
+        border-radius: 240px 240px 28px 28px;
+        background: var(--accent-soft);
+        box-shadow: 0 24px 60px rgba(18, 38, 72, .14);
+      }
+      .profile-illustration { display: none; }
+      .profile-portrait {
+        position: absolute;
+        z-index: 1;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        border: 0;
+        border-radius: inherit;
+        background: #f4f5f7;
+        object-fit: cover;
+        object-position: center 28%;
+        box-shadow: none;
+        transform: none;
+        transition: transform .6s ease;
+      }
+      .profile-art:hover .profile-portrait { transform: scale(1.025); }
+      .profile-art::before {
+        content: "PORTRAIT / 2026";
+        position: absolute;
+        z-index: 2;
+        top: auto;
+        right: auto;
+        bottom: 24px;
+        left: 24px;
+        width: auto;
+        height: auto;
+        aspect-ratio: auto;
+        transform: none;
+        padding: 10px 13px;
+        border: 1px solid rgba(255, 255, 255, .4);
+        border-radius: 999px;
+        background: rgba(17, 34, 62, .78);
+        box-shadow: none;
+        color: #fff;
+        font: 9px/1 var(--mono);
+        letter-spacing: .08em;
+        text-align: left;
+        backdrop-filter: blur(10px);
+      }
+      .profile-art::after {
+        content: "";
+        position: absolute;
+        z-index: 3;
+        inset: 14px;
+        width: auto;
+        height: auto;
+        border: 1px solid rgba(255, 255, 255, .64);
+        border-radius: inherit;
+        background: none;
+        box-shadow: none;
+        transform: none;
+        pointer-events: none;
+      }
+
+      .experience-section {
+        padding: clamp(76px, 9vw, 116px) 0;
+        border-block: 1px solid var(--line);
+        background: var(--paper-deep);
+      }
+      .experience-wrap h2,
+      .education-wrap > h2 {
+        margin: 0 0 12px;
+        font-size: clamp(34px, 4vw, 54px);
+        letter-spacing: -.06em;
+      }
+      .experience-intro { margin: 0 0 28px; color: var(--accent); font: 11px var(--mono); text-transform: uppercase; }
+      .experience-row {
+        display: grid;
+        grid-template-columns: minmax(180px, .36fr) 1fr;
+        gap: 24px;
+        padding: 24px 0;
+        border-top: 1px solid var(--line);
+      }
+      .experience-label { color: var(--accent); font: 9px/1.7 var(--mono); letter-spacing: .06em; }
+      .experience-row h3 { margin: 0 0 8px; font-size: 20px; letter-spacing: -.03em; }
+      .experience-row div p,
+      .experience-note { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.7; }
+      .experience-note { padding-top: 18px; border-top: 1px solid var(--line); font: 10px var(--mono); }
+
+      .education-section { padding: clamp(76px, 9vw, 112px) 0; }
+      .education-wrap > h2 { margin-bottom: 26px; }
+      .education-card {
+        display: flex;
+        align-items: center;
+        gap: 24px;
+        padding: clamp(22px, 4vw, 40px);
+        border: 1px solid var(--line);
+        border-radius: 24px;
+        background: var(--surface);
+        box-shadow: 0 16px 40px rgba(18, 38, 72, .06);
+      }
+      .education-mark { flex: 0 0 78px; width: 78px; height: 78px; padding: 10px; border-radius: 18px; background: var(--surface-alt); }
+      .education-mark img { width: 100%; height: 100%; object-fit: contain; }
+      .education-school { margin: 0 0 8px; color: var(--accent); font: 9px/1.6 var(--mono); letter-spacing: .05em; }
+      .education-card h3 { margin: 0 0 8px; font-size: clamp(18px, 2.2vw, 26px); letter-spacing: -.04em; }
+      .education-dates { margin: 0; color: var(--muted); font: 11px var(--mono); }
+
+      .work-section { padding-block: clamp(80px, 10vw, 130px); }
+      .section-heading { align-items: end; gap: 24px; margin-bottom: 34px; }
+      .section-heading .eyebrow { color: var(--accent); font: 10px var(--mono); letter-spacing: .09em; }
+      .section-heading h2 { color: var(--ink); font-size: clamp(42px, 6vw, 76px); letter-spacing: -.075em; }
+      .heading-period { color: var(--accent); }
+      .section-heading > p { max-width: 44ch; color: var(--muted); font-size: 14px; line-height: 1.8; }
+      .project-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; }
+      .project-card {
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+        border: 1px solid var(--line);
+        border-radius: 26px;
+        background: var(--surface);
+        box-shadow: 0 16px 44px rgba(18, 38, 72, .07);
+        transition: transform .28s ease, box-shadow .28s ease, border-color .28s ease;
+      }
+      .project-card:hover { border-color: rgba(40, 100, 232, .4); box-shadow: 0 24px 56px rgba(18, 38, 72, .12); transform: translateY(-5px); }
+      .project-card--feature { display: grid; grid-column: 1 / -1; grid-template-columns: minmax(0, 1.08fr) minmax(0, .92fr); }
+      .project-visual {
+        position: relative;
+        display: block;
+        min-height: 300px;
+        overflow: hidden;
+        background-color: var(--paper-deep);
+        text-decoration: none;
+      }
+      .project-card--feature .project-visual { min-height: 480px; height: auto; }
+      .project-card:not(.project-card--feature) .project-visual { height: 320px; }
+      .project-visual img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s ease; }
+      .project-visual:hover img { transform: scale(1.035); }
+      .visual-label,
+      .visual-corner {
+        z-index: 4;
+        padding: 9px 12px;
+        border: 1px solid rgba(255, 255, 255, .25);
+        border-radius: 999px;
+        background: rgba(17, 34, 62, .82);
+        color: #fff;
+        font: 8px var(--mono);
+        letter-spacing: .06em;
+        backdrop-filter: blur(8px);
+      }
+      .project-card .project-info {
+        display: flex;
+        align-items: flex-start;
+        gap: 15px;
+        padding: 28px;
+        border: 0;
+        border-top: 1px solid var(--line);
+        background: var(--surface);
+        color: var(--ink);
+      }
+      .project-card--feature .project-info {
+        flex-direction: column;
+        justify-content: center;
+        padding: clamp(28px, 4vw, 52px);
+        border-top: 0;
+        border-left: 1px solid var(--line);
+      }
+      .project-number { color: var(--accent); font: 11px var(--mono); }
+      .project-summary .eyebrow { color: var(--accent); font: 9px/1.6 var(--mono); letter-spacing: .08em; }
+      .project-summary h3 { margin: 10px 0 14px; font-size: clamp(21px, 2.8vw, 32px); line-height: 1.08; letter-spacing: -.05em; }
+      .project-summary h3 a { color: var(--ink); text-decoration: none; }
+      .project-summary h3 a:hover { color: var(--accent); }
+      .project-summary > p:not(.eyebrow) { color: var(--ink-soft); font-size: 13px; line-height: 1.8; }
+      .project-summary > p strong { color: var(--ink); }
+      .tag-row { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 18px; }
+      .tag-row span { padding: 7px 10px; border: 1px solid var(--line); border-radius: 999px; background: var(--accent-soft); color: var(--accent-deep); font: 9px var(--mono); }
+      .project-more { margin-top: 16px; border-top: 1px solid var(--line); color: var(--ink-soft); }
+      .project-more summary { padding-top: 12px; color: var(--accent); font: 10px var(--mono); cursor: pointer; }
+      .project-more p { font-size: 12px; line-height: 1.7; }
+      .project-card .round-link {
+        display: grid;
+        flex: 0 0 42px;
+        width: 42px;
+        height: 42px;
+        place-items: center;
+        border: 1px solid var(--line);
+        border-radius: 50%;
+        color: var(--accent);
+        text-decoration: none;
+      }
+      .project-booking .booking-visual {
+        background:
+          radial-gradient(ellipse at 50% 40%, rgba(40, 100, 232, .17), transparent 60%),
+          #e5edfa;
+      }
+      .project-booking .project-info { background: var(--surface); color: var(--ink); }
+      .project-booking .project-number,
+      .project-booking .project-summary h3 a { color: var(--ink); }
+      .project-booking .project-summary .eyebrow { color: var(--accent); }
+      .project-booking .project-summary > p:not(.eyebrow) { color: var(--ink-soft); }
+      .project-booking .project-info .round-link { border-color: var(--line); color: var(--accent); }
+      .remedi-visual { background: linear-gradient(145deg, #dce8ff, #f1f5fc); }
+      .hive-visual { background: #dfe9f8; }
+
+      .approach-section,
+      .design-section {
+        position: relative;
+        overflow: hidden;
+        background: var(--approach-bg);
+        color: var(--approach-ink);
+      }
+      .approach-section { padding: clamp(82px, 10vw, 128px) 0; }
+      .approach-wrap { display: grid; grid-template-columns: .8fr 1.2fr; gap: clamp(40px, 8vw, 120px); }
+      .approach-heading .eyebrow,
+      .design-heading .eyebrow { color: #9dc0ff; font: 10px var(--mono); letter-spacing: .1em; }
+      .approach-heading h2 { margin: 18px 0; color: var(--approach-ink); font-size: clamp(42px, 5.2vw, 70px); line-height: .98; letter-spacing: -.07em; }
+      .approach-heading h2 em { color: #9dc0ff; font-family: var(--serif); font-weight: 500; }
+      .approach-heading > p:last-child { max-width: 38ch; color: var(--approach-muted); font-size: 14px; line-height: 1.8; }
+      .process-list li { border-color: rgba(220, 232, 255, .18); }
+      .process-no { color: #9dc0ff; font: 10px var(--mono); }
+      .process-list h3 { color: var(--approach-ink); }
+      .process-list p { color: var(--approach-muted); }
+      .process-mark { color: #9dc0ff; }
+
+      .about-section {
+        display: grid;
+        grid-template-columns: minmax(160px, .42fr) minmax(0, 1.58fr);
+        align-items: start;
+        gap: clamp(30px, 6vw, 82px);
+        margin-block: clamp(76px, 10vw, 130px);
+        padding: clamp(28px, 6vw, 76px);
+        border: 1px solid var(--line);
+        border-radius: 30px;
+        background: var(--surface);
+        box-shadow: 0 20px 55px rgba(18, 38, 72, .07);
+      }
+      .about-stamp { color: var(--accent); }
+      .about-stamp b { color: var(--accent); }
+      .about-copy .eyebrow { color: var(--accent); font: 10px var(--mono); letter-spacing: .1em; }
+      .about-copy h2 { margin: 16px 0 22px; color: var(--ink); font-size: clamp(36px, 5vw, 64px); line-height: 1; letter-spacing: -.07em; }
+      .about-copy h2 em { color: var(--accent); font-family: var(--serif); font-weight: 500; }
+      .about-copy > p:not(.eyebrow) { max-width: 66ch; color: var(--ink-soft); font-size: 14px; line-height: 1.85; }
+      .skill-stamps { display: flex; flex-wrap: wrap; gap: 8px; margin: 24px 0 34px; }
+      .skill-stamps span { padding: 8px 11px; border: 1px solid var(--line); border-radius: 999px; background: var(--accent-soft); color: var(--accent-deep); font: 9px var(--mono); }
+      .about-questions { border-top: 1px solid var(--line); }
+      .about-questions > .eyebrow { margin-top: 24px; }
+      .about-questions details { border-bottom: 1px solid var(--line); }
+      .about-questions summary { padding: 16px 0; color: var(--ink); font-size: 13px; font-weight: 600; cursor: pointer; }
+      .about-questions details p { margin: 0 0 16px; color: var(--muted); font-size: 12px; line-height: 1.75; }
+
+      .design-section { padding: clamp(78px, 9vw, 118px) 0; }
+      .design-heading h2 { color: var(--approach-ink); }
+      .design-heading > p { color: var(--approach-muted); }
+      .design-filters { display: flex; flex-wrap: wrap; gap: 8px; margin: 28px 0 38px; }
+      .design-filter {
+        padding: 11px 15px;
+        border: 1px solid rgba(220, 232, 255, .25);
+        border-radius: 999px;
+        background: transparent;
+        color: var(--approach-muted);
+        font: 10px var(--mono);
+        cursor: pointer;
+        transition: background-color .2s ease, color .2s ease, border-color .2s ease;
+      }
+      .design-filter span { margin-left: 7px; color: #9dc0ff; }
+      .design-filter:hover,
+      .design-filter.is-active { border-color: #9dc0ff; background: #9dc0ff; color: #13213b; }
+      .design-filter.is-active span { color: #13213b; }
+      .design-group[hidden] { display: none; }
+      .design-group > h3 { margin: 0 0 20px; color: var(--approach-ink); font-size: 20px; letter-spacing: -.04em; }
+      .design-grid { gap: 16px; }
+      .design-card {
+        overflow: hidden;
+        border: 1px solid rgba(220, 232, 255, .15);
+        border-radius: 18px;
+        background: rgba(255, 255, 255, .06);
+        transition: transform .25s ease, border-color .25s ease;
+      }
+      .design-card:hover { border-color: rgba(157, 192, 255, .6); transform: translateY(-4px); }
+      .design-artwork { overflow: hidden; background: #e9eff8; }
+      .design-artwork img { width: 100%; height: 100%; object-fit: cover; transition: transform .45s ease; }
+      .design-card:hover .design-artwork img { transform: scale(1.035); }
+      .design-caption { padding: 15px 16px 18px; }
+      .design-caption .eyebrow { color: #9dc0ff; font: 8px var(--mono); }
+      .design-caption h4 { margin: 7px 0 0; color: var(--approach-ink); font-size: 14px; }
+
+      .certification-section,
+      .learning-section { padding: clamp(76px, 9vw, 112px) 0; background: var(--paper-deep); }
+      .credential-grid { gap: 16px; }
+      .credential-card {
+        padding: 24px;
+        border: 1px solid var(--line);
+        border-radius: 20px;
+        background: var(--surface);
+        box-shadow: 0 12px 32px rgba(18, 38, 72, .05);
+      }
+      .credential-mark--tesda { border-radius: 14px; background: var(--accent); color: #fff; }
+      .credential-card img { width: 100%; border: 1px solid var(--line); border-radius: 10px; }
+      .credential-issuer { color: var(--accent); font: 9px var(--mono); letter-spacing: .06em; }
+      .credential-card h3 { color: var(--ink); font-size: 17px; }
+      .credential-card > p:last-child,
+      .credential-note { color: var(--muted); font-size: 12px; line-height: 1.7; }
+      .credential-note { margin-top: 20px; }
+      .event-feature-grid { gap: 18px; }
+      .event-card {
+        overflow: hidden;
+        border: 1px solid var(--line);
+        border-radius: 20px;
+        background: var(--surface);
+        box-shadow: 0 12px 32px rgba(18, 38, 72, .05);
+      }
+      .event-photo { width: 100%; object-fit: cover; }
+      .event-copy { padding: 20px; }
+      .event-date { color: var(--accent); font: 9px var(--mono); letter-spacing: .06em; }
+      .event-copy h3 { color: var(--ink); font-size: 20px; letter-spacing: -.04em; }
+      .event-copy > p:last-child { color: var(--muted); font-size: 12px; line-height: 1.75; }
+      .event-index { margin-top: 30px; padding: 24px; border: 1px solid var(--line); border-radius: 20px; background: var(--surface); }
+      .event-index > .eyebrow { color: var(--accent); font: 9px var(--mono); }
+      .event-index li { border-color: var(--line); }
+      .event-index li span { color: var(--accent); font: 9px var(--mono); }
+      .event-index li strong { color: var(--ink); font-size: 12px; }
+
+      .contact-footer {
+        padding: clamp(72px, 9vw, 110px) max(24px, calc((100% - var(--wrap)) / 2));
+        background: var(--approach-bg);
+        color: var(--approach-ink);
+      }
+      .footer-connect .eyebrow { color: #9dc0ff; font: 10px var(--mono); letter-spacing: .1em; }
+      .footer-connect h2 { color: var(--approach-ink); font-size: clamp(40px, 6vw, 76px); letter-spacing: -.07em; }
+      .footer-email { color: #9dc0ff; }
+      .footer-button { border-color: #9dc0ff; background: #9dc0ff; color: #14213a; }
+      .footer-github { border-color: rgba(220, 232, 255, .3); color: var(--approach-ink); }
+      .footer-bottom { border-color: rgba(220, 232, 255, .18); color: var(--approach-muted); }
+      .footer-bottom a { color: var(--approach-muted); }
+      .floating-dock {
+        position: fixed;
+        z-index: 80;
+        bottom: 18px;
+        left: 50%;
+        display: flex;
+        gap: 4px;
+        max-width: calc(100% - 28px);
+        padding: 7px;
+        overflow-x: auto;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        background: var(--surface);
+        box-shadow: 0 16px 48px rgba(14, 30, 58, .2);
+        transform: translateX(-50%);
+        backdrop-filter: blur(16px);
+        scrollbar-width: none;
+      }
+      .floating-dock::-webkit-scrollbar { display: none; }
+      .dock-link {
+        display: inline-flex;
+        flex: 0 0 auto;
+        align-items: center;
+        gap: 7px;
+        padding: 10px 12px;
+        border-radius: 999px;
+        color: var(--muted);
+        font: 9px var(--mono);
+        text-decoration: none;
+        transition: background-color .2s ease, color .2s ease;
+      }
+      .dock-link:hover,
+      .dock-link.is-active { background: var(--accent-soft); color: var(--accent-deep); }
+      .dock-icon { color: inherit; }
+      .dock-icon svg { width: 15px; height: 15px; }
+      .floating-contact {
+        position: fixed;
+        z-index: 40;
+        right: 24px;
+        bottom: 104px;
+        display: grid;
+        width: 46px;
+        height: 46px;
+        place-items: center;
+        border: 1px solid var(--accent);
+        border-radius: 50%;
+        background: var(--accent);
+        color: #fff;
+        box-shadow: 0 10px 24px rgba(40, 100, 232, .28);
+        text-decoration: none;
+      }
+
+      @media (max-width: 980px) {
+        .topbar-note { display: none; }
+        .profile-hero {
+          grid-template-columns: minmax(0, 1fr);
+          grid-template-areas: "copy" "art";
+          min-height: auto;
+          gap: 30px;
+          padding: clamp(28px, 6vw, 52px);
+        }
+        .profile-copy { max-width: 760px; }
+        .profile-hero .profile-copy { margin-inline: auto; text-align: center; }
+        .profile-art { width: min(100%, 440px); height: auto; min-height: 0; max-height: none; margin-inline: auto; }
+        .approach-wrap { grid-template-columns: 1fr; gap: 26px; }
+        .about-section { grid-template-columns: 1fr; }
+        .about-stamp { display: none; }
+        .project-card--feature { grid-template-columns: minmax(0, 1fr) minmax(0, .9fr); }
+      }
+      @media (max-width: 700px) {
+        html { scroll-padding-top: 82px; }
+        .section-wrap { width: calc(100% - 32px); }
+        .site-header--compact {
+          top: 8px;
+          width: calc(100% - 24px);
+          height: 62px;
+          margin-top: 8px;
+          padding: 0 10px 0 14px;
+          border-radius: 18px;
+        }
+        .wordmark { gap: 8px; font-size: 15px; }
+        .wordmark small { display: none; }
+        .wordmark-icon { width: 32px; height: 32px; border-radius: 10px; }
+        .appearance-toggle { width: 38px; min-height: 38px; padding: 0; }
+        .appearance-label { display: none; }
+        .topbar-link { gap: 6px; padding: 11px 10px; font-size: 8px; }
+        .profile-hero {
+          width: calc(100% - 24px);
+          margin: 14px auto 68px;
+          padding: 25px 20px;
+          gap: 26px;
+          border-radius: 25px;
+        }
+        .profile-copy { text-align: center; }
+        .profile-copy .eyebrow { justify-content: center; margin-bottom: 15px; font-size: 8px; }
+        .profile-copy h1 { margin-bottom: 16px; font-size: clamp(48px, 12vw, 72px); }
+        .profile-role { margin: 0 auto 15px; font-size: 14px; }
+        .profile-copy .hero-intro { margin: 0 auto 15px; font-size: 13px; }
+        .profile-location { justify-content: center; margin-bottom: 18px; font-size: 9px; }
+        .profile-links { justify-content: center; }
+        .profile-bottom-note { justify-content: center; gap: 6px; margin-top: 20px; }
+        .profile-bottom-note span { padding: 6px 8px; font-size: 7px; }
+        .profile-art { width: min(100%, 360px); height: auto; min-height: 0; aspect-ratio: 4 / 5; border-radius: 180px 180px 22px 22px; }
+        .profile-art::before { bottom: 17px; left: 17px; font-size: 8px; }
+        .profile-art::after { inset: 9px; }
+        .experience-row { grid-template-columns: 1fr; gap: 8px; }
+        .education-card { align-items: flex-start; gap: 16px; padding: 20px; }
+        .education-mark { flex-basis: 58px; width: 58px; height: 58px; padding: 8px; }
+        .section-heading { align-items: flex-start; flex-direction: column; gap: 10px; }
+        .section-heading h2 { font-size: clamp(40px, 12vw, 58px); }
+        .project-list { grid-template-columns: 1fr; }
+        .project-card--feature { grid-column: auto; grid-template-columns: 1fr; }
+        .project-card--feature .project-visual { min-height: 340px; height: 340px; }
+        .project-card:not(.project-card--feature) .project-visual { height: 280px; min-height: 280px; }
+        .project-card--feature .project-info { border-left: 0; border-top: 1px solid var(--line); padding: 24px; }
+        .project-card .project-info { padding: 22px; }
+        .about-section { gap: 12px; padding: 25px 20px; border-radius: 22px; }
+        .about-copy h2 { font-size: clamp(36px, 10vw, 52px); }
+        .design-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .design-card--wide { grid-column: 1 / -1; }
+        .credential-grid,
+        .event-feature-grid { grid-template-columns: 1fr; }
+        .floating-dock {
+          bottom: 9px;
+          left: 8px;
+          max-width: calc(100% - 16px);
+          width: max-content;
+          padding: 6px;
+          transform: none;
+        }
+        .dock-link { min-width: 55px; flex-direction: column; gap: 4px; padding: 7px 8px; font-size: 8px; }
+        .floating-contact { display: none; }
+        .contact-footer { padding-inline: 24px; padding-bottom: 116px; }
+        .footer-bottom { align-items: flex-start; flex-direction: column; gap: 12px; }
+        .footer-bottom nav { flex-wrap: wrap; gap: 12px 18px; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
+      }
     </style>
     <script src="script.js" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
     <header class="site-header site-header--compact">
-      <a class="wordmark" href="#top" aria-label="Marcus Andrew Nicolas — Fieldnotes home">
-        <span class="wordmark-icon" aria-hidden="true">F<span>·</span></span>
-        <span>Fieldnotes <small>DESIGN / BUILD</small></span>
+      <a class="wordmark" href="#top" aria-label="Marcus Nicolas — portfolio home">
+        <span class="wordmark-icon" aria-hidden="true">M<span>·</span></span>
+        <span>Marcus Nicolas <small>DESIGN · PROJECTS · QA</small></span>
       </a>
-      <p class="topbar-note"><span>PORTFOLIO / 2026</span><span>UI/UX · WEB · FRONT-END</span></p>
+      <p class="topbar-note"><span>PORTFOLIO / 2026</span><span>UI/UX · GRAPHIC DESIGN · PM · QA</span></p>
+      <button class="appearance-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false">
+        <span class="appearance-icon" aria-hidden="true">◐</span><span class="appearance-label">Dark mode</span>
+      </button>
       <a class="topbar-link" href="#work">VIEW SELECTED WORK <span aria-hidden="true">↓</span></a>
     </header>
 
     <main id="main">
-      <section class="hero profile-hero" id="top" aria-labelledby="hero-title">
+      <section class="hero profile-hero animate-on-load" id="top" aria-labelledby="hero-title">
         <div class="hero-art profile-art">
           <svg class="profile-illustration" viewBox="0 0 780 900" preserveAspectRatio="xMidYMid slice" role="img" aria-labelledby="profile-art-title profile-art-desc">
             <title id="profile-art-title">An abstract campus-inspired portrait illustration</title>
@@ -186,66 +904,72 @@
             <circle cx="683" cy="683" r="9" fill="#f5eee2"/>
             <path d="M184 686c58-59 99-91 148-99" fill="none" stroke="#3b82f6" stroke-width="3" stroke-dasharray="3 9"/>
           </svg>
-          <div class="profile-art-label"><span>FIELDNOTES / 01</span><span>DESIGNING · LEARNING · BUILDING</span></div>
-          <div class="profile-art-seal" aria-hidden="true">F<span>·</span></div>
+          <img class="profile-portrait" src="assets/profile/marcus-headshot.jpg" alt="Marcus wearing glasses, a dark blazer, and a white shirt">
         </div>
         <div class="hero-copy profile-copy">
           <p class="eyebrow"><span class="status-dot"></span> DESIGNER IN PROGRESS · BUILDER BY PRACTICE</p>
           <h1 id="hero-title">Marcus Andrew<br><span>Nicolas</span></h1>
-          <p class="profile-role">UI/UX design <span>·</span> Web design <span>·</span> Front-end practice</p>
+          <p class="profile-role">UI/UX design <span>·</span> Graphic design <span>·</span> Software QA &amp; testing <span>·</span> Front-end development</p>
           <p class="hero-intro">I’m learning to make everyday digital tasks feel clearer—from the first sketch to a responsive, working interface.</p>
-          <p class="profile-location"><span aria-hidden="true">⌖</span> IT undergraduate · Student designer <span class="profile-divider">|</span> Open to feedback</p>
+          <p class="profile-location"><span aria-hidden="true">⌖</span> IT undergraduate <span class="profile-divider">|</span> Open to feedback</p>
           <div class="profile-links">
             <a class="profile-email" href="mailto:mrcsncls3405@gmail.com">Send email <span aria-hidden="true">↗</span></a>
-            <a class="profile-social" href="https://github.com/marcus-nicolas" target="_blank" rel="noreferrer" aria-label="GitHub profile">GH</a>
-            <a class="profile-social" href="#work" aria-label="View selected projects">↘</a>
+            <a class="profile-social" href="https://github.com/marcus-nicolas" target="_blank" rel="noreferrer" aria-label="GitHub profile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .9a11.1 11.1 0 0 0-3.5 21.63c.55.1.76-.24.76-.53v-2.08c-3.1.68-3.76-1.32-3.76-1.32-.5-1.3-1.23-1.65-1.23-1.65-1.01-.7.08-.69.08-.69 1.12.08 1.7 1.15 1.7 1.15.99 1.7 2.6 1.21 3.23.93.1-.72.39-1.21.7-1.49-2.48-.28-5.09-1.24-5.09-5.53 0-1.22.44-2.21 1.15-2.99-.12-.28-.5-1.42.11-2.95 0 0 .94-.3 3.05 1.14a10.6 10.6 0 0 1 5.55 0c2.12-1.44 3.05-1.14 3.05-1.14.61 1.53.23 2.67.12 2.95.72.78 1.15 1.77 1.15 2.99 0 4.3-2.62 5.24-5.12 5.52.4.35.75 1.03.75 2.08V22c0 .29.2.63.77.52A11.1 11.1 0 0 0 12 .9Z"/></svg></a>
+            <a class="profile-social" href="https://www.linkedin.com/in/marcus-nicolas/" target="_blank" rel="noreferrer" aria-label="LinkedIn profile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.2 7.9H1.8V22h3.4V7.9ZM3.5 6.5a2 2 0 1 0 0-4 2 2 0 0 0 0 4ZM22 13.9c0-4.2-2.2-6.2-5.2-6.2a4.5 4.5 0 0 0-4 2.2V7.9H9.4V22h3.4v-7c0-1.8.3-3.6 2.6-3.6s2.4 2.1 2.4 3.7V22H22v-8.1Z"/></svg></a>
           </div>
           <div class="profile-bottom-note"><span>JUNIOR UI/UX DESIGNER</span><span>UI DESIGNER</span><span>WEB DESIGNER</span><span>JUNIOR FRONT-END DEVELOPER</span></div>
         </div>
       </section>
 
-      <section class="work-section section-wrap" id="work" aria-labelledby="work-title">
+      <section class="experience-section animate-on-load" id="experience" aria-labelledby="experience-title">
+        <div class="section-wrap experience-wrap">
+          <h2 id="experience-title">Experience</h2>
+          <p class="experience-intro">Student leadership</p>
+          <article class="experience-row"><p class="experience-label">AWS STUDENT BUILDERS · USLT CHAPTER</p><div><h3>Assistant Public Relations Officer</h3><p>Supporting public relations for the AWS Student Builders USLT Chapter.</p></div></article>
+          <article class="experience-row"><p class="experience-label">JUAN LOUISIAN</p><div><h3>Logistics · Pubmats</h3><p>Contributing to logistics and publication materials.</p></div></article>
+          <p class="experience-note">Internship experience will be added here later.</p>
+        </div>
+      </section>
+
+      <section class="education-section animate-on-load" id="education" aria-labelledby="education-title">
+        <div class="section-wrap education-wrap">
+          <h2 id="education-title">Education</h2>
+          <article class="education-card"><div class="education-mark"><img src="https://usl.edu.ph/wp-content/uploads/2025/02/cropped-USLT-LOGO-2024-1-1-1-300x300-1.png" alt="University of Saint Louis Tuguegarao logo" loading="lazy" decoding="async"></div><div><p class="education-school">UNIVERSITY OF SAINT LOUIS TUGUEGARAO</p><h3>Bachelor of Science in Information Technology</h3><p class="education-dates">2023 — Present</p></div></article>
+        </div>
+      </section>
+
+      <section class="work-section animate-on-load section-wrap" id="work" aria-labelledby="work-title">
         <div class="section-heading">
-          <div><p class="eyebrow">A SMALL, INTENTIONAL START</p><h2 id="work-title">Selected work<span class="heading-period">.</span></h2></div>
-          <p>Three projects, built to connect thoughtful design with practical making.</p>
+          <div><p class="eyebrow">THREE SELECTED PROJECTS</p><h2 id="work-title">Projects<span class="heading-period">.</span></h2></div>
+          <p>Design concepts and working interfaces, shown with the roles and decisions behind them.</p>
         </div>
         <div class="project-list">
-          <article class="project-card project-student">
-            <a class="project-visual student-visual" href="student-portal/index.html" aria-label="Open Student Portal project">
-              <div class="visual-label">01 / PRODUCT DESIGN</div>
-              <div class="portal-mock" aria-hidden="true">
-                <div class="portal-side"><b>n.</b><i></i><i></i><i></i><i></i></div>
-                <div class="portal-main"><div class="portal-welcome"><span>Tuesday, 10 November</span><b>Good morning, Alex.</b><small>Your day, in one place.</small></div>
-                  <div class="portal-cards"><div class="portal-card next"><small>NEXT CLASS</small><b>09:30</b><span>Biology 101 · Science Hall</span></div><div class="portal-card due"><small>UP NEXT</small><b>Lab report</b><span>Due Thu, 12 Nov</span></div></div>
-                  <div class="portal-notice"><i></i><span>Library hours change this week</span><b>↗</b></div>
-                </div>
-              </div>
-              <span class="visual-corner">DASHBOARD / 01</span>
-            </a>
-            <div class="project-info"><div class="project-number">01</div><div class="project-summary"><p class="eyebrow">UI/UX · RESPONSIVE DASHBOARD</p><h3><a href="student-portal/index.html">A clearer start to the student day</a></h3><p>Reframing a student portal around the next class, nearest deadline, and the notice that matters today.</p><div class="tag-row"><span>Information hierarchy</span><span>Responsive design</span><span>Accessibility</span></div></div><a class="round-link" href="student-portal/index.html" aria-label="Read the Student Portal case study">↗</a></div>
-          </article>
-
-          <article class="project-card project-booking">
+          <article class="project-card project-booking project-card--feature">
             <a class="project-visual booking-visual" href="appointment-booking/index.html" aria-label="Open Appointment Booking project">
-              <div class="visual-label">02 / INTERACTION DESIGN</div>
+              <div class="visual-label">01 / INTERACTION DESIGN</div>
               <div class="phone-mock" aria-hidden="true"><div class="phone-notch"></div><div class="phone-status">9:41 <span>●●● ▰</span></div><div class="phone-appmark">care / campus</div><div class="phone-greeting">Find a time<br><em>that works for you.</em></div><div class="phone-doctor"><span class="doctor-avatar">DR</span><span><b>Dr. Maya Santos</b><small>General Medicine</small></span><span class="rating">★ 4.9</span></div><div class="phone-date-label">TUESDAY, NOV 10</div><div class="phone-times"><span>9:30</span><b>10:00</b><span>10:30</span><span>11:00</span></div><div class="phone-cta">Continue <span>→</span></div></div>
               <span class="visual-corner">BOOKING FLOW / 02</span>
             </a>
-            <div class="project-info"><div class="project-number">02</div><div class="project-summary"><p class="eyebrow">MOBILE UX · PROTOTYPE</p><h3><a href="appointment-booking/index.html">Less effort between need and care</a></h3><p>A calm, step-by-step appointment flow with clear availability, helpful validation, and a reassuring confirmation.</p><div class="tag-row"><span>User journey</span><span>Form design</span><span>Interaction states</span></div></div><a class="round-link" href="appointment-booking/index.html" aria-label="Try the appointment booking prototype">↗</a></div>
+            <div class="project-info"><div class="project-number">01</div><div class="project-summary"><p class="eyebrow">MOBILE UX · PROTOTYPE</p><h3><a href="appointment-booking/index.html">Less effort between need and care</a></h3><p>A calm, step-by-step appointment flow with clear availability, helpful validation, and a reassuring confirmation.</p><div class="tag-row"><span>User journey</span><span>Form design</span><span>Interaction states</span></div></div><a class="round-link" href="appointment-booking/index.html" aria-label="Try the appointment booking prototype">↗</a></div>
           </article>
 
-          <article class="project-card project-portfolio">
-            <a class="project-visual portfolio-visual" href="portfolio-case-study.html" aria-label="Open the portfolio website case study">
-              <div class="visual-label">03 / FRONT-END BUILD</div>
-              <div class="portfolio-collage" aria-hidden="true"><div class="collage-sheet sheet-back"><span>FIELD<br>NOTES</span><i>✳</i></div><div class="collage-sheet sheet-front"><small>DESIGN / BUILD</small><b>Make room<br>for clarity.</b><span>HTML · CSS · JS</span></div><span class="collage-route">↗</span></div>
-              <span class="visual-corner">THIS WEBSITE / 03</span>
-            </a>
-            <div class="project-info"><div class="project-number">03</div><div class="project-summary"><p class="eyebrow">WEB DESIGN · FRONT-END</p><h3><a href="portfolio-case-study.html">A profile-first portfolio for a designer in progress</a></h3><p>A full-screen profile hero and floating section dock introduce three focused projects in a responsive, hand-coded site.</p><div class="tag-row"><span>Visual identity</span><span>Semantic HTML</span><span>Responsive CSS</span></div></div><a class="round-link" href="portfolio-case-study.html" aria-label="Read the portfolio website case study">↗</a></div>
+                    <article class="project-card project-remedi">
+            <div class="project-visual remedi-visual" role="img" aria-label="Concept preview of the Remedi medication-adherence app">
+              <div class="visual-label">02 / UI/UX CONCEPT</div>
+              <div class="remedi-phone"><div class="remedi-topline"><b>remedi</b><span>•••</span></div><p class="remedi-kicker">YOUR DAILY PLAN</p><h4>Small steps.<br>Steadier routines.</h4><div class="remedi-dose"><span>NEXT REMINDER</span><b>Scheduled dose</b><small>View today’s plan <span>→</span></small></div><div class="remedi-week"><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span><span>S</span></div></div>
+              <span class="visual-corner">REMEDI / CONCEPT</span>
+            </div>
+            <div class="project-info"><div class="project-number">02</div><div class="project-summary"><p class="eyebrow">MEDICATION ADHERENCE · CONCEPT PITCH</p><h3>ReMedi: Medication Adherence App</h3><p><strong>Project Manager &amp; UI/UX Designer · Apr–May 2025.</strong> Coordinated project planning and designed user flows, interface mockups, and a Figma prototype for medication schedules, reminders, dose tracking, and refill alerts. Presented the concept at IT Expo 2025.</p><div class="tag-row"><span>User flows</span><span>Figma prototype</span><span>UI design</span></div><details class="project-more"><summary>Project notes</summary><p>Design concept: schedules, reminders, dose tracking, and refill alerts. This is a Figma concept, not a deployed health app.</p></details></div></div>
+          </article>
+
+          <article class="project-card project-hive">
+            <a class="project-visual hive-visual" href="assets/events/rise-week-2026-session.jpg" target="_blank" rel="noreferrer" aria-label="Open the HIVE capstone presentation photo full size"><div class="visual-label">03 / CAPSTONE · PROJECT MANAGEMENT</div><img src="assets/events/rise-week-2026-session.jpg" alt="The HIVE team presenting its capstone project to judges at Rise Week" loading="lazy" decoding="async"><span class="visual-corner">HIVE / RISE WEEK 2026</span></a>
+            <div class="project-info"><div class="project-number">03</div><div class="project-summary"><p class="eyebrow">BSIT CAPSTONE · HIVE</p><h3>HIVE: A Collaborative Programming Environment</h3><p class="project-subtitle">With synchronization and version management</p><p><strong>Project Manager &amp; QA · Jan 2026–Present.</strong> Coordinate tasks and development progress, run functional tests, check features, and report issues. The team is building a real-time collaborative coding environment, which we presented to judges at Rise Week in April 2026.</p><div class="tag-row"><span>Capstone</span><span>Functional testing</span><span>Real-time collaboration</span></div><details class="project-more"><summary>Project notes</summary><p>HIVE is a team capstone project focused on collaborative coding, synchronization, and version management. My work centers on project coordination and quality assurance.</p></details></div></div>
           </article>
         </div>
       </section>
 
-      <section class="approach-section" id="approach" aria-labelledby="approach-title">
+      <section class="approach-section animate-on-load" id="approach" aria-labelledby="approach-title">
         <div class="section-wrap approach-wrap">
           <div class="approach-heading"><p class="eyebrow">A WAY OF WORKING</p><h2 id="approach-title">Notice first.<br><em>Make with intent.</em></h2><p>Good work is a chain of small, explainable decisions. Here’s the one I’m practicing.</p></div>
           <ol class="process-list">
@@ -257,30 +981,147 @@
         </div>
       </section>
 
-      <section class="about-section section-wrap" id="about" aria-labelledby="about-title">
+      <section class="about-section animate-on-load section-wrap" id="about" aria-labelledby="about-title">
         <div class="about-stamp" aria-hidden="true"><span>CURIOUS BY<br>DEFAULT</span><b>✳</b></div>
         <div class="about-copy"><p class="eyebrow">A NOTE ABOUT ME</p><h2 id="about-title">I’m Marcus.<br><em>Designer in progress. Builder by practice.</em></h2><p>I’m developing a practice at the intersection of UI/UX design and front-end development. I care about clear flows, useful details, and interfaces that respect people’s time.</p><p>This portfolio is a learning record as much as a showcase. The concept projects are self-initiated, and any unvalidated assumptions are called out in the case studies.</p><div class="skill-stamps"><span>FIGMA</span><span>HTML / CSS</span><span>JAVASCRIPT</span><span>ACCESSIBILITY</span></div>
           <div class="about-questions"><p class="eyebrow">BEYOND THE SCREENS / QUICK ANSWERS</p>
-            <details><summary>What connects these projects?</summary><p>Each one makes an everyday task easier to understand: planning a student day, booking a routine visit, or finding your way through a portfolio.</p></details>
+            <details><summary>What connects these projects?</summary><p>Both make an everyday experience easier to understand: booking a routine visit and navigating a designer’s work.</p></details>
             <details><summary>What am I working toward?</summary><p>Junior opportunities in UI/UX design, UI design, web design, and front-end development—with continued coding practice.</p></details>
             <details><summary>How do I like to work?</summary><p>Start with a clear user goal, make the important states visible, and carry the design through to responsive code.</p></details>
           </div>
         </div>
       </section>
 
-      <section class="contact-section" id="contact" aria-labelledby="contact-title">
-        <div class="section-wrap contact-wrap"><div><p class="eyebrow">NEXT PAGE, NEW QUESTION</p><h2 id="contact-title">Have a thoughtful<br><em>problem to solve?</em></h2><p class="contact-note">I’m open to feedback, collaborations, and junior opportunities in UI/UX, UI design, web design, and front-end development.</p><div class="contact-links"><a href="mailto:mrcsncls3405@gmail.com">mrcsncls3405@gmail.com ↗</a><a href="https://github.com/marcus-nicolas" target="_blank" rel="noreferrer">GitHub profile ↗</a></div></div><a class="contact-orbit" href="mailto:mrcsncls3405@gmail.com" aria-label="Email Marcus">LET’S<br>TALK <span>↗</span></a></div>
+      <section class="design-section animate-on-load" id="designs" aria-labelledby="designs-title">
+        <div class="section-wrap design-wrap">
+          <div class="section-heading design-heading">
+            <div><p class="eyebrow">SELECTED VISUAL WORK</p><h2 id="designs-title">Graphic design<span class="heading-period">.</span></h2></div>
+            <p>Posters, pubmats, and visual experiments. Select a collection, then open any piece to see it full size.</p>
+          </div>
+          <div class="design-filters" role="group" aria-label="Filter graphic design collection">
+            <button class="design-filter is-active" type="button" data-design-filter="juan" aria-pressed="true">Juan Louisian <span>06</span></button>
+            <button class="design-filter" type="button" data-design-filter="film" aria-pressed="false">Campus film <span>01</span></button>
+            <button class="design-filter" type="button" data-design-filter="personal" aria-pressed="false">Ads &amp; personal <span>10</span></button>
+          </div>
+          <section class="design-group is-selected" data-design-group="juan" aria-labelledby="juan-design-title">
+            <h3 id="juan-design-title">Juan Louisian publications</h3>
+            <div class="design-grid">
+              <article class="design-card"><a class="design-artwork design-artwork-link" href="assets/designs/indigenous-peoples-month-pubmat.jpg" target="_blank" rel="noreferrer" aria-label="Open Juan Louisian publication for Indigenous Peoples Month, with cultural photography and typography full size"><img src="assets/designs/indigenous-peoples-month-pubmat.jpg" alt="Juan Louisian publication for Indigenous Peoples Month, with cultural photography and typography" loading="lazy" decoding="async"></a><div class="design-caption"><p class="eyebrow">JUAN LOUISIAN · PUBMAT</p><h4>Indigenous Peoples Month</h4></div></article>
+              <article class="design-card"><a class="design-artwork design-artwork-link" href="assets/designs/womens-month-pubmat.jpg" target="_blank" rel="noreferrer" aria-label="Open Juan Louisian Women’s Month publication with pink rays and the group’s mascot full size"><img src="assets/designs/womens-month-pubmat.jpg" alt="Juan Louisian Women’s Month publication with pink rays and the group’s mascot" loading="lazy" decoding="async"></a><div class="design-caption"><p class="eyebrow">JUAN LOUISIAN · PUBMAT</p><h4>Women’s Month</h4></div></article>
+              <article class="design-card"><a class="design-artwork design-artwork-link" href="assets/designs/walang-pasok-pubmat.jpg" target="_blank" rel="noreferrer" aria-label="Open Juan Louisian public advisory graphic reading ‘Walang Pasok, Stay Safe EveryJuan!’ full size"><img src="assets/designs/walang-pasok-pubmat.jpg" alt="Juan Louisian public advisory graphic reading ‘Walang Pasok, Stay Safe EveryJuan!’" loading="lazy" decoding="async"></a><div class="design-caption"><p class="eyebrow">JUAN LOUISIAN · ADVISORY</p><h4>Walang Pasok, Stay Safe EveryJuan!</h4></div></article>
+              <article class="design-card"><a class="design-artwork design-artwork-link" href="assets/designs/national-farmers-day-pubmat.jpg" target="_blank" rel="noreferrer" aria-label="Open Juan Louisian National Farmers’ Day publication featuring a farmer and the organization’s mascot full size"><img src="assets/designs/national-farmers-day-pubmat.jpg" alt="Juan Louisian National Farmers’ Day publication featuring a farmer and the organization’s mascot" loading="lazy" decoding="async"></a><div class="design-caption"><p class="eyebrow">JUAN LOUISIAN · PUBMAT</p><h4>National Farmers’ Day</h4></div></article>
+              <article class="design-card"><a class="design-artwork design-artwork-link" href="assets/designs/typhoon-donation-drive-pubmat.jpg" target="_blank" rel="noreferrer" aria-label="Open Juan Louisian typhoon donation drive publication listing requested relief goods full size"><img src="assets/designs/typhoon-donation-drive-pubmat.jpg" alt="Juan Louisian typhoon donation drive publication listing requested relief goods" loading="lazy" decoding="async"></a><div class="design-caption"><p class="eyebrow">JUAN LOUISIAN · PUBMAT</p><h4>Typhoon Donation Drive</h4></div></article>
+              <article class="design-card design-card--wide"><a class="design-artwork design-artwork--banner design-artwork-link" href="assets/designs/juan-louisian-banner.jpg" target="_blank" rel="noreferrer" aria-label="Open Wide Juan Louisian community volunteers banner with the group’s mascot full size"><img src="assets/designs/juan-louisian-banner.jpg" alt="Wide Juan Louisian community volunteers banner with the group’s mascot" loading="lazy" decoding="async"></a><div class="design-caption"><p class="eyebrow">JUAN LOUISIAN · BANNER</p><h4>Community Volunteers</h4></div></article>
+            </div>
+          </section>
+          <section class="design-group" data-design-group="film" aria-labelledby="campus-film-title" hidden>
+            <h3 id="campus-film-title">Campus film</h3>
+            <div class="design-grid design-grid--film">
+              <article class="design-card"><a class="design-artwork design-artwork-link" href="assets/designs/pugot-movie-poster.jpg" target="_blank" rel="noreferrer" aria-label="Open Dark red and black movie poster for the school film Pugot, with cast and production credits full size"><img src="assets/designs/pugot-movie-poster.jpg" alt="Dark red and black movie poster for the school film Pugot, with cast and production credits" loading="lazy" decoding="async"></a><div class="design-caption"><p class="eyebrow">SCHOOL FILM · MOVIE POSTER</p><h4>Pugot</h4></div></article>
+            </div>
+          </section>
+          <section class="design-group" data-design-group="personal" aria-labelledby="ads-personal-title" hidden>
+            <h3 id="ads-personal-title">Business ads &amp; personal projects</h3>
+            <div class="design-grid">
+              <article class="design-card"><a class="design-artwork design-artwork-link" href="assets/designs/thrift-thrift-lang.jpg" target="_blank" rel="noreferrer" aria-label="Open Thrift Thrift Lang clothing collage with several custom T-shirt graphics full size"><img src="assets/designs/thrift-thrift-lang.jpg" alt="Thrift Thrift Lang clothing collage with several custom T-shirt graphics" loading="lazy" decoding="async"></a><div class="design-caption"><p class="eyebrow">BUSINESS GRAPHIC</p><h4>Thrift Thrift Lang</h4></div></article>
+              <article class="design-card"><a class="design-artwork design-artwork-link" href="assets/designs/portrait-poster-study.jpg" target="_blank" rel="noreferrer" aria-label="Open High-contrast portrait artwork on a magenta and black graphic background full size"><img src="assets/designs/portrait-poster-study.jpg" alt="High-contrast portrait artwork on a magenta and black graphic background" loading="lazy" decoding="async"></a><div class="design-caption"><p class="eyebrow">PERSONAL PROJECT</p><h4>Portrait Poster Study</h4></div></article>
+              <article class="design-card"><a class="design-artwork design-artwork-link" href="assets/designs/ferrari-f40-poster.jpg" target="_blank" rel="noreferrer" aria-label="Open Monochrome Ferrari F40 poster with a short model description full size"><img src="assets/designs/ferrari-f40-poster.jpg" alt="Monochrome Ferrari F40 poster with a short model description" loading="lazy" decoding="async"></a><div class="design-caption"><p class="eyebrow">PERSONAL PROJECT</p><h4>Ferrari F40</h4></div></article>
+              <article class="design-card"><a class="design-artwork design-artwork-link" href="assets/designs/tokyo-editorial-poster.jpg" target="_blank" rel="noreferrer" aria-label="Open Tokyo-themed editorial poster with collage photography and yellow typography full size"><img src="assets/designs/tokyo-editorial-poster.jpg" alt="Tokyo-themed editorial poster with collage photography and yellow typography" loading="lazy" decoding="async"></a><div class="design-caption"><p class="eyebrow">PERSONAL PROJECT</p><h4>Tokyo</h4></div></article>
+              <article class="design-card"><a class="design-artwork design-artwork-link" href="assets/designs/byaheng-4th-year.jpg" target="_blank" rel="noreferrer" aria-label="Open Jeepney-themed graphic reading ‘Usad na Tayo’ and ‘Byaheng 4th Year!’ full size"><img src="assets/designs/byaheng-4th-year.jpg" alt="Jeepney-themed graphic reading ‘Usad na Tayo’ and ‘Byaheng 4th Year!’" loading="lazy" decoding="async"></a><div class="design-caption"><p class="eyebrow">PERSONAL PROJECT</p><h4>Byaheng 4th Year</h4></div></article>
+              <article class="design-card"><a class="design-artwork design-artwork-link" href="assets/designs/sprite-ad.jpg" target="_blank" rel="noreferrer" aria-label="Open Sprite product advertisement with citrus and mint full size"><img src="assets/designs/sprite-ad.jpg" alt="Sprite product advertisement with citrus and mint" loading="lazy" decoding="async"></a><div class="design-caption"><p class="eyebrow">PRODUCT AD</p><h4>Sprite</h4></div></article>
+              <article class="design-card"><a class="design-artwork design-artwork--logo design-artwork-link" href="assets/designs/kwikbites-logo.jpg" target="_blank" rel="noreferrer" aria-label="Open KwikBites wordmark in navy and orange on a white background full size"><img src="assets/designs/kwikbites-logo.jpg" alt="KwikBites wordmark in navy and orange on a white background" loading="lazy" decoding="async"></a><div class="design-caption"><p class="eyebrow">BRAND CONCEPT</p><h4>KwikBites</h4></div></article>
+              <article class="design-card"><a class="design-artwork design-artwork-link" href="assets/designs/sony-cdp-101-ad.jpg" target="_blank" rel="noreferrer" aria-label="Open Vintage-inspired Sony CDP-101 compact disc player advertisement full size"><img src="assets/designs/sony-cdp-101-ad.jpg" alt="Vintage-inspired Sony CDP-101 compact disc player advertisement" loading="lazy" decoding="async"></a><div class="design-caption"><p class="eyebrow">PRODUCT AD</p><h4>Sony CDP-101</h4></div></article>
+              <article class="design-card"><a class="design-artwork design-artwork--ski design-artwork-link" href="assets/designs/ski-poster.jpg" target="_blank" rel="noreferrer" aria-label="Open Skiing poster design with the message ‘Own the Mountain’ full size"><img src="assets/designs/ski-poster.jpg" alt="Skiing poster design with the message ‘Own the Mountain’" loading="lazy" decoding="async"></a><div class="design-caption"><p class="eyebrow">PERSONAL POSTER</p><h4>Own the Mountain</h4></div></article>
+              <article class="design-card"><a class="design-artwork design-artwork--burger design-artwork-link" href="assets/designs/burger-promo.jpg" target="_blank" rel="noreferrer" aria-label="Open Promotional burger artwork for a double cheese burger full size"><img src="assets/designs/burger-promo.jpg" alt="Promotional burger artwork for a double cheese burger" loading="lazy" decoding="async"></a><div class="design-caption"><p class="eyebrow">BUSINESS AD CONCEPT</p><h4>Double Cheese</h4></div></article>
+            </div>
+          </section>
+        </div>
       </section>
+
+      <section class="certification-section" id="certs" aria-labelledby="certs-title">
+        <div class="section-wrap certification-wrap">
+          <div class="section-heading certification-heading">
+            <div><p class="eyebrow">PROFESSIONAL &amp; COURSE CREDENTIALS</p><h2 id="certs-title">Certifications<span class="heading-period">.</span></h2></div>
+            <p>Computer systems servicing certification, plus course certificates in cloud and GitHub fundamentals.</p>
+          </div>
+          <div class="credential-grid">
+            <article class="credential-card">
+              <div class="credential-mark credential-mark--tesda" aria-hidden="true">NC II</div>
+              <p class="credential-issuer">TESDA</p><h3>Computer Systems Servicing</h3><p>National Certificate II.</p>
+            </article>
+            <article class="credential-card">
+              <a class="credential-image-link" href="assets/certifications/azure-fundamentals-datacamp.jpg" target="_blank" rel="noreferrer" aria-label="View the Azure Fundamentals certificate full size"><img src="assets/certifications/azure-fundamentals-datacamp.jpg" alt="DataCamp Statement of Accomplishment for Microsoft Azure Fundamentals (AZ-900), awarded to Marcus Nicolas on August 18, 2026" loading="lazy" decoding="async"></a>
+              <p class="credential-issuer">DATACAMP · AUG 18, 2026</p><h3>Microsoft Azure Fundamentals (AZ-900)</h3><p>DataCamp course certificate.</p>
+            </article>
+            <article class="credential-card">
+              <a class="credential-image-link" href="assets/certifications/github-foundations-datacamp.jpg" target="_blank" rel="noreferrer" aria-label="View the GitHub Foundations certificate full size"><img src="assets/certifications/github-foundations-datacamp.jpg" alt="DataCamp Statement of Accomplishment for GitHub Foundations, awarded to Marcus Nicolas on July 27, 2026" loading="lazy" decoding="async"></a>
+              <p class="credential-issuer">DATACAMP · JUL 27, 2026</p><h3>GitHub Foundations</h3><p>DataCamp course certificate.</p>
+            </article>
+          </div>
+          <p class="credential-note">DataCamp course statements are identified by issuer; participation in seminars and events is listed separately above.</p>
+        </div>
+      </section>
+
+<section class="learning-section" id="learning" aria-labelledby="learning-title">
+        <div class="section-wrap learning-wrap">
+          <div class="section-heading learning-heading">
+            <div><p class="eyebrow">SEMINARS &amp; CAMPUS ACTIVITIES</p><h2 id="learning-title">Campus learning<span class="heading-period">.</span></h2></div>
+            <p>Workshops, showcases, and technical sessions that keep my design practice connected to campus.</p>
+          </div>
+          <div class="event-feature-grid">
+            <article class="event-card event-card--rise">
+              <a class="event-photo-frame event-photo-frame--presentation" href="assets/events/rise-week-2026-session.jpg" target="_blank" rel="noreferrer" aria-label="Open the Rise Week stage presentation photo full size"><img class="event-photo" src="assets/events/rise-week-2026-session.jpg" alt="The HIVE team standing on stage during its Rise Week presentation" loading="lazy" decoding="async"><span class="photo-expand" aria-hidden="true">↗</span></a>
+              <div class="event-copy"><p class="event-date">APRIL 2026 <span>·</span> HIVE</p><h3>Rise Week</h3><p>Shared the HIVE project and worked through ideas with the team during a campus showcase.</p></div>
+            </article>
+            <article class="event-card">
+              <img class="event-photo event-photo--wide" src="assets/events/ignite-2025.jpg" alt="Student participants at the Ignite May 2025 event" loading="lazy" decoding="async">
+              <div class="event-copy"><p class="event-date">MAY 2025</p><h3>Ignite</h3><p>A campus event and a chance to connect with fellow students and presenters.</p></div>
+            </article>
+            <article class="event-card">
+              <img class="event-photo event-photo--wide" src="assets/events/awspire-skills-2026-group.jpg" alt="Students gathered for the AWSpire Skill event" loading="lazy" decoding="async">
+              <div class="event-copy"><p class="event-date">MARCH 2026</p><h3>AWSpire Skill</h3><p>A student learning event captured with the wider campus community.</p></div>
+            </article>
+          </div>
+          <div class="event-index" aria-label="Additional seminars and events">
+            <p class="eyebrow">SEMINARS &amp; LEARNING</p>
+            <ul>
+              <li><span>OCT 2024</span><strong>ITE Pulse</strong></li>
+              <li><span>DEC 2024</span><strong>Lites Connect</strong></li>
+              <li><span>OCT 2025</span><strong>ITE Day Seminar | AWSConnect</strong></li>
+              <li><span>MAY 2026</span><strong>AWS Beyond Borders</strong></li>
+              <li><span>SEP 2026</span><strong>ITE Day Seminar 2026 | AWSpire Skills</strong></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
     </main>
 
+    <footer class="site-footer contact-footer" id="contact">
+      <div class="footer-connect">
+        <p class="eyebrow">LET’S CONNECT</p>
+        <h2>Have a project in mind?</h2>
+        <a class="footer-email" href="mailto:mrcsncls3405@gmail.com">mrcsncls3405@gmail.com</a>
+        <div class="footer-actions"><a class="footer-button" href="mailto:mrcsncls3405@gmail.com">Send email <span aria-hidden="true">↗</span></a><a class="footer-github" href="https://github.com/marcus-nicolas" target="_blank" rel="noreferrer">GitHub <span aria-hidden="true">↗</span></a></div>
+      </div>
+      <div class="footer-bottom">
+        <nav aria-label="Footer navigation"><a href="#top">Home</a><a href="#experience">Experience</a><a href="#work">Projects</a><a href="#certs">Certificates</a></nav>
+        <p>© <span id="year">2026</span> Marcus Andrew Nicolas</p>
+      </div>
+    </footer>
+
     <nav class="floating-dock" aria-label="Section navigation">
-      <a class="dock-link is-active" href="#top" data-section="top" aria-current="page"><span class="dock-icon" aria-hidden="true">⌂</span><span>Home</span></a>
-      <a class="dock-link" href="#work" data-section="work"><span class="dock-icon" aria-hidden="true">▦</span><span>Projects</span></a>
+      <a class="dock-link is-active" href="#top" data-section="top" aria-current="page"><span class="dock-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/><path d="M8 21v-7h8v7"/></svg></span><span>Home</span></a>
+      <a class="dock-link" href="#work" data-section="work"><span class="dock-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></svg></span><span>Projects</span></a>
       <a class="dock-link" href="#approach" data-section="approach"><span class="dock-icon" aria-hidden="true">✳</span><span>Process</span></a>
       <a class="dock-link" href="#about" data-section="about"><span class="dock-icon" aria-hidden="true">◉</span><span>About</span></a>
+      <a class="dock-link" href="#learning" data-section="learning"><span class="dock-icon" aria-hidden="true">✎</span><span>Learning</span></a>
       <a class="dock-link" href="#contact" data-section="contact"><span class="dock-icon" aria-hidden="true">↗</span><span>Contact</span></a>
+      <a class="dock-link" href="#certs" data-section="certs"><span class="dock-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="5.5"/><path d="m8.5 13-1 8 4.5-2.5 4.5 2.5-1-8M12 6.3l.7 1.4 1.5.2-1.1 1.1.3 1.5-1.4-.7-1.4.7.3-1.5-1.1-1.1 1.5-.2z"/></svg></span><span>Certs</span></a>
+      <a class="dock-link" href="#experience" data-section="experience"><span class="dock-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 12h18M10 12v2h4v-2"/></svg></span><span>Experience</span></a>
     </nav>
 
-    <footer class="site-footer"><a class="footer-mark" href="#top">F<span>·</span></a><span>FIELDNOTES / MARCUS ANDREW NICOLAS</span><span>© <span id="year">2026</span> · MADE WITH INTENTION</span><a href="#top">BACK TO TOP ↑</a></footer>
+    <a class="floating-contact" href="mailto:mrcsncls3405@gmail.com" aria-label="Send Marcus an email"><span aria-hidden="true">↗</span></a>
+
   </body>
 </html>

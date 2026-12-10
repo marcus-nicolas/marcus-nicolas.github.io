@@ -1,13 +1,15 @@
-# Fieldnotes — UI/UX & front-end portfolio
+# Marcus Andrew Nicolas — Portfolio
 
-An editorial portfolio project built around the idea of field notes: observe a small point of friction, frame a user goal, then design and build a useful interface. The home page uses a profile-first split hero, original campus-inspired illustration, oversized typography, compact contact links, and a floating section dock. Three focused project concepts connect UI/UX practice with front-end implementation.
+A responsive portfolio presenting Marcus Nicolas’s work across UI/UX design, graphic design, project management, and software QA. The cool-blue visual system pairs a supplied profile portrait with project stories, filtered visual work, and a responsive section dock. The page also includes an optional dark theme.
 
 ## Contents
 
 - `index.html` — portfolio landing page and selected work.
-- `portfolio-case-study.html` — visual and front-end case study for this site.
+- `portfolio.html` — visual and front-end case study for this site.
+- `portfolio-case-study.html` — earlier portfolio case study page.
 - `styles.css` — portfolio design system and responsive layout.
-- `script.js` — accessible mobile navigation and current year.
+- `script.js` — gallery filters, section navigation, reveal motion, and theme toggle.
+- `assets/` — profile portrait, design work, credentials, and event photos.
 - `student-portal/` — dashboard case study, responsive prototype, brief, Figma-ready wireframes, and setup notes.
 - `appointment-booking/` — booking-flow case study and interactive prototype.
 - `projects.css` — shared case-study and prototype styles.
@@ -27,6 +29,6 @@ The student portal and appointment booking app are self-initiated concepts with 
 
 ## Before publishing
 
-The portfolio now includes Marcus Andrew Nicolas, the supplied contact email, and the connected GitHub profile. Add any optional profile links or final screenshots after reviewing the project concepts. Keep descriptions accurate to your own work and contributions.
+Keep project descriptions accurate to personal work and contributions. The profile image and visual-work assets are supplied portfolio materials.
 
 `student-portal/figma-wireframes.svg` contains vector wireframe artwork for opening or placing in Figma. It includes a 1440 × 1000 desktop frame and a 390 × 844 mobile frame.

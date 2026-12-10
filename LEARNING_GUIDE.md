@@ -1,4 +1,4 @@
-# Learning guide — Fieldnotes portfolio
+# Learning guide — Marcus Nicolas portfolio
 
 Use this project as a set of examples to inspect and change. The aim is to understand the choices, then make your own improvements—not just copy a finished screen.
 
