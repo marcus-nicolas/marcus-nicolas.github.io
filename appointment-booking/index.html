@@ -549,7 +549,13 @@
       .appointment-cover-phone {
         position: relative;
         z-index: 1;
-        padding: 16px;
+        width: 100%;
+        max-width: 270px;
+        aspect-ratio: 9 / 18;
+        display: flex;
+        flex-direction: column;
+        justify-self: center;
+        padding: 20px 17px 18px;
         border: 7px solid #1b2737;
         border-radius: 29px;
         background: #fff;
@@ -617,9 +623,34 @@
         background: #edf3ff;
         color: #1748bc;
       }
+      .appointment-cover-times { margin-top: 14px; }
+      .appointment-cover-times > span {
+        display: block;
+        margin-bottom: 7px;
+        color: #64748b;
+        font: 7px var(--mono);
+        letter-spacing: .06em;
+      }
+      .appointment-cover-time-options {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 5px;
+      }
+      .appointment-cover-time-options span {
+        padding: 7px 4px;
+        border: 1px solid #e6ebf3;
+        border-radius: 7px;
+        color: #2459b9;
+        font: 7px var(--mono);
+        text-align: center;
+      }
+      .appointment-cover-time-options span:first-child {
+        border-color: #2463eb;
+        background: #edf3ff;
+      }
       .appointment-cover-cta {
         display: block;
-        margin-top: 10px;
+        margin-top: auto;
         padding: 9px;
         border-radius: 9px;
         background: #2463eb;
@@ -1263,6 +1294,10 @@
               <div><strong>Dr. Maya Santos</strong><span>General medicine</span></div>
             </div>
             <div class="appointment-cover-dates"><span>FRI<br>11</span><span>SAT<br>12</span><span>MON<br>14</span><span>TUE<br>15</span></div>
+            <div class="appointment-cover-times">
+              <span>AVAILABLE TIMES</span>
+              <div class="appointment-cover-time-options"><span>09:00 AM</span><span>11:30 AM</span><span>01:00 PM</span><span>03:30 PM</span></div>
+            </div>
             <span class="appointment-cover-cta">Choose a time <span aria-hidden="true">→</span></span>
           </div>
           <div class="appointment-cover-note">
