@@ -455,29 +455,34 @@
       }
 
       .experience-section {
+        scroll-margin-top: 112px;
         padding: clamp(76px, 9vw, 116px) 0;
         border-block: 1px solid var(--line);
         background: var(--paper-deep);
+        color: var(--ink);
       }
+      .experience-wrap > h2 { color: var(--ink); }
       .experience-wrap h2,
       .education-wrap > h2 {
         margin: 0 0 12px;
         font-size: clamp(34px, 4vw, 54px);
         letter-spacing: -.06em;
       }
-      .experience-intro { margin: 0 0 28px; color: var(--accent); font: 11px var(--mono); text-transform: uppercase; }
+      .experience-intro { margin: 0 0 28px; color: var(--accent-deep); font: 11px var(--mono); text-transform: uppercase; }
       .experience-row {
         display: grid;
         grid-template-columns: minmax(180px, .36fr) 1fr;
         gap: 24px;
-        padding: 24px 0;
-        border-top: 1px solid var(--line);
+        padding: 24px clamp(18px, 3vw, 28px);
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        background: var(--surface);
+        box-shadow: 0 12px 30px rgba(18, 38, 72, .05);
       }
-      .experience-label { color: var(--accent); font: 9px/1.7 var(--mono); letter-spacing: .06em; }
-      .experience-row h3 { margin: 0 0 8px; font-size: 20px; letter-spacing: -.03em; }
-      .experience-row div p,
-      .experience-note { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.7; }
-      .experience-note { padding-top: 18px; border-top: 1px solid var(--line); font: 10px var(--mono); }
+      .experience-label { color: var(--accent-deep); font: 9px/1.7 var(--mono); letter-spacing: .06em; }
+      .experience-row h3 { margin: 0 0 8px; color: var(--ink); font-size: 20px; letter-spacing: -.03em; }
+      .experience-row div p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.7; }
+      .experience-row p:last-child { color: var(--muted); }
 
       .education-section { padding: clamp(76px, 9vw, 112px) 0; }
       .education-wrap > h2 { margin-bottom: 26px; }
@@ -598,13 +603,14 @@
       .design-section {
         position: relative;
         overflow: hidden;
-        background: var(--approach-bg);
-        color: var(--approach-ink);
       }
+      .approach-section { background: var(--approach-bg); color: var(--approach-ink); }
+      .design-section { scroll-margin-top: 112px; background: var(--paper-deep); color: var(--ink); }
       .approach-section { padding: clamp(82px, 10vw, 128px) 0; }
       .approach-wrap { display: grid; grid-template-columns: .8fr 1.2fr; gap: clamp(40px, 8vw, 120px); }
       .approach-heading .eyebrow,
       .design-heading .eyebrow { color: #9dc0ff; font: 10px var(--mono); letter-spacing: .1em; }
+      .design-heading .eyebrow { color: var(--accent-deep); }
       .approach-heading h2 { margin: 18px 0; color: var(--approach-ink); font-size: clamp(42px, 5.2vw, 70px); line-height: .98; letter-spacing: -.07em; }
       .approach-heading h2 em { color: #9dc0ff; font-family: var(--serif); font-weight: 500; }
       .approach-heading > p:last-child { max-width: 38ch; color: var(--approach-muted); font-size: 14px; line-height: 1.8; }
@@ -641,40 +647,41 @@
       .about-questions details p { margin: 0 0 16px; color: var(--muted); font-size: 12px; line-height: 1.75; }
 
       .design-section { padding: clamp(78px, 9vw, 118px) 0; }
-      .design-heading h2 { color: var(--approach-ink); }
-      .design-heading > p { color: var(--approach-muted); }
+      .design-heading h2 { color: var(--ink); }
+      .design-heading > p { color: var(--muted); }
       .design-filters { display: flex; flex-wrap: wrap; gap: 8px; margin: 28px 0 38px; }
       .design-filter {
         padding: 11px 15px;
-        border: 1px solid rgba(220, 232, 255, .25);
+        border: 1px solid var(--line);
         border-radius: 999px;
-        background: transparent;
-        color: var(--approach-muted);
+        background: var(--surface);
+        color: var(--ink-soft);
         font: 10px var(--mono);
         cursor: pointer;
         transition: background-color .2s ease, color .2s ease, border-color .2s ease;
       }
-      .design-filter span { margin-left: 7px; color: #9dc0ff; }
+      .design-filter span { margin-left: 7px; color: var(--accent-deep); }
       .design-filter:hover,
-      .design-filter.is-active { border-color: #9dc0ff; background: #9dc0ff; color: #13213b; }
-      .design-filter.is-active span { color: #13213b; }
+      .design-filter.is-active { border-color: var(--action-bg); background: var(--action-bg); color: var(--action-ink); }
+      .design-filter.is-active span { color: var(--action-ink); }
       .design-group[hidden] { display: none; }
-      .design-group > h3 { margin: 0 0 20px; color: var(--approach-ink); font-size: 20px; letter-spacing: -.04em; }
+      .design-group > h3 { margin: 0 0 20px; color: var(--ink); font-size: 20px; letter-spacing: -.04em; }
       .design-grid { gap: 16px; }
       .design-card {
         overflow: hidden;
-        border: 1px solid rgba(220, 232, 255, .15);
+        border: 1px solid var(--line);
         border-radius: 18px;
-        background: rgba(255, 255, 255, .06);
+        background: var(--surface);
+        box-shadow: 0 12px 28px rgba(18, 38, 72, .05);
         transition: transform .25s ease, border-color .25s ease;
       }
-      .design-card:hover { border-color: rgba(157, 192, 255, .6); transform: translateY(-4px); }
-      .design-artwork { overflow: hidden; background: #e9eff8; }
+      .design-card:hover { border-color: var(--accent); transform: translateY(-4px); }
+      .design-artwork { overflow: hidden; background: var(--surface-alt); }
       .design-artwork img { width: 100%; height: 100%; object-fit: cover; transition: transform .45s ease; }
       .design-card:hover .design-artwork img { transform: scale(1.035); }
       .design-caption { padding: 15px 16px 18px; }
-      .design-caption .eyebrow { color: #9dc0ff; font: 8px var(--mono); }
-      .design-caption h4 { margin: 7px 0 0; color: var(--approach-ink); font-size: 14px; }
+      .design-caption .eyebrow { color: var(--accent-deep); font: 8px var(--mono); }
+      .design-caption h4 { margin: 7px 0 0; color: var(--ink); font-size: 14px; }
 
       .certification-section,
       .learning-section { padding: clamp(76px, 9vw, 112px) 0; background: var(--paper-deep); }
@@ -934,7 +941,6 @@
           <p class="experience-intro">Student leadership</p>
           <article class="experience-row"><p class="experience-label">AWS STUDENT BUILDERS · USLT CHAPTER</p><div><h3>Assistant Public Relations Officer</h3><p>Supporting public relations for the AWS Student Builders USLT Chapter.</p></div></article>
           <article class="experience-row"><p class="experience-label">JUAN LOUISIAN</p><div><h3>Logistics · Pubmats</h3><p>Contributing to logistics and publication materials.</p></div></article>
-          <p class="experience-note">Internship experience will be added here later.</p>
         </div>
       </section>
 
@@ -990,7 +996,7 @@
 
       <section class="about-section animate-on-load section-wrap" id="about" aria-labelledby="about-title">
         <div class="about-stamp" aria-hidden="true"><span>CURIOUS BY<br>DEFAULT</span><b>✳</b></div>
-        <div class="about-copy"><p class="eyebrow">A NOTE ABOUT ME</p><h2 id="about-title">I’m Marcus.<br><em>Designer in progress. Builder by practice.</em></h2><p>I’m developing a practice at the intersection of UI/UX design and front-end development. I care about clear flows, useful details, and interfaces that respect people’s time.</p><p>This portfolio is a learning record as much as a showcase. The concept projects are self-initiated, and any unvalidated assumptions are called out in the case studies.</p><div class="skill-stamps"><span>FIGMA</span><span>HTML / CSS</span><span>JAVASCRIPT</span><span>ACCESSIBILITY</span></div>
+        <div class="about-copy"><p class="eyebrow">HOW I WORK</p><h2 id="about-title">Make the next step<br><em>clear and useful.</em></h2><p>I’m building a practice across UI/UX design and front-end development, focusing on clear flows, useful details, and interfaces that respect people’s time.</p><p>This portfolio is a learning record as much as a showcase. The concept projects are self-initiated, and any unvalidated assumptions are called out in the case studies.</p><div class="skill-stamps"><span>FIGMA</span><span>HTML / CSS</span><span>JAVASCRIPT</span><span>ACCESSIBILITY</span></div>
           <div class="about-questions"><p class="eyebrow">BEYOND THE SCREENS / QUICK ANSWERS</p>
             <details><summary>What connects these projects?</summary><p>Both make an everyday experience easier to understand: booking a routine visit and navigating a designer’s work.</p></details>
             <details><summary>What am I working toward?</summary><p>Junior opportunities in UI/UX design, UI design, web design, and front-end development—with continued coding practice.</p></details>
