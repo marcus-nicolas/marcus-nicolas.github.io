@@ -3,28 +3,1274 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#f3f0e7">
+    <meta name="theme-color" content="#edf2f9">
     <meta name="description" content="A self-initiated appointment booking app concept with an interactive, validated booking flow.">
-    <title>Appointment Booking — Fieldnotes</title>
+    <title>Appointment Booking — Marcus Nicolas</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="../projects.css">
-    <script src="booking.js" defer></script>
+    <style>
+      .clinic-demo {
+        --clinic-blue: #2463eb;
+        --clinic-blue-dark: #1748bc;
+        --clinic-blue-soft: #edf3ff;
+        --clinic-ink: #17243b;
+        --clinic-muted: #68758a;
+        --clinic-line: #e4e9f1;
+        margin: 24px 0 0;
+        padding: clamp(16px, 4vw, 36px);
+        border: 1px solid #e1e7f0;
+        border-radius: 24px;
+        background:
+          radial-gradient(ellipse at 85% 0%, rgba(36, 99, 235, .09), transparent 35%),
+          #f3f6fb;
+      }
+      .clinic-app {
+        width: min(100%, 560px);
+        margin: auto;
+        padding: clamp(20px, 5vw, 32px);
+        border: 1px solid rgba(228, 233, 241, .9);
+        border-radius: 22px;
+        background: #fff;
+        color: var(--clinic-ink);
+        box-shadow: 0 22px 65px rgba(29, 49, 84, .12);
+      }
+      .clinic-app button, .clinic-app input { font: inherit; }
+      .clinic-app button:focus-visible, .clinic-app input:focus-visible {
+        outline: 3px solid rgba(36, 99, 235, .28);
+        outline-offset: 2px;
+      }
+      .clinic-topbar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding-bottom: 18px;
+        border-bottom: 1px solid var(--clinic-line);
+      }
+      .clinic-brand {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        color: var(--clinic-ink);
+        font-size: 15px;
+        font-weight: 700;
+        letter-spacing: -.03em;
+      }
+      .clinic-brand-mark {
+        width: 30px;
+        height: 30px;
+        display: grid;
+        place-items: center;
+        border-radius: 10px;
+        background: var(--clinic-blue);
+        color: #fff;
+        font-size: 17px;
+      }
+      .clinic-demo-tag {
+        padding: 6px 9px;
+        border-radius: 999px;
+        background: var(--clinic-blue-soft);
+        color: var(--clinic-blue-dark);
+        font: 8px var(--mono);
+        letter-spacing: .06em;
+      }
+      .clinic-intro { padding: 23px 0 17px; }
+      .clinic-intro .clinic-kicker {
+        margin: 0 0 8px;
+        color: var(--clinic-blue);
+        font: 9px var(--mono);
+        letter-spacing: .1em;
+      }
+      .clinic-intro h3 {
+        margin: 0 0 7px;
+        color: var(--clinic-ink);
+        font: 600 clamp(25px, 5vw, 34px)/1.08 var(--sans);
+        letter-spacing: -.045em;
+      }
+      .clinic-intro p {
+        margin: 0;
+        color: var(--clinic-muted);
+        font-size: 12px;
+        line-height: 1.6;
+      }
+      .clinic-provider {
+        display: grid;
+        grid-template-columns: 66px minmax(0, 1fr) auto;
+        gap: 14px;
+        align-items: center;
+        padding: 15px;
+        border: 1px solid var(--clinic-line);
+        border-radius: 16px;
+        background: linear-gradient(110deg, #f8faff, #fff);
+      }
+      .clinic-avatar {
+        width: 66px;
+        height: 66px;
+        display: grid;
+        place-items: center;
+        border-radius: 15px;
+        background: linear-gradient(145deg, #c9dcff, #eff4ff);
+        color: var(--clinic-blue-dark);
+        font-size: 19px;
+        font-weight: 700;
+      }
+      .clinic-provider h4 {
+        margin: 0 0 4px;
+        color: var(--clinic-ink);
+        font-size: 13px;
+      }
+      .clinic-provider p {
+        margin: 0;
+        color: var(--clinic-muted);
+        font-size: 10px;
+        line-height: 1.55;
+      }
+      .clinic-provider-status {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        margin-top: 7px;
+        color: #287452;
+        font-size: 9px;
+        font-weight: 600;
+      }
+      .clinic-provider-status::before {
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: #35a873;
+        content: "";
+      }
+      .clinic-rating {
+        align-self: start;
+        color: #9a6b16;
+        font: 9px var(--mono);
+        white-space: nowrap;
+      }
+      .clinic-block { margin-top: 23px; }
+      .clinic-block-heading {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 12px;
+        margin-bottom: 10px;
+      }
+      .clinic-block-heading h4 {
+        margin: 0;
+        color: var(--clinic-ink);
+        font-size: 12px;
+      }
+      .clinic-block-heading span {
+        color: var(--clinic-muted);
+        font-size: 9px;
+      }
+      .clinic-date-options, .clinic-time-options {
+        display: grid;
+        gap: 8px;
+      }
+      .clinic-date-options { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+      .clinic-time-options { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .clinic-date, .clinic-time {
+        min-width: 0;
+        border: 1px solid var(--clinic-line);
+        border-radius: 11px;
+        background: #fff;
+        color: var(--clinic-ink);
+        cursor: pointer;
+        transition: border-color .18s ease, background .18s ease, transform .18s ease, box-shadow .18s ease;
+      }
+      .clinic-date {
+        min-height: 66px;
+        padding: 8px 3px;
+      }
+      .clinic-date span, .clinic-date strong { display: block; }
+      .clinic-date span {
+        margin-bottom: 5px;
+        color: var(--clinic-muted);
+        font: 8px var(--mono);
+        text-transform: uppercase;
+      }
+      .clinic-date strong { font-size: 16px; }
+      .clinic-time {
+        min-height: 42px;
+        padding: 8px 4px;
+        font-size: 10px;
+        font-weight: 600;
+      }
+      .clinic-date:hover, .clinic-time:hover {
+        border-color: #9bb8f8;
+        transform: translateY(-1px);
+      }
+      .clinic-date[aria-pressed="true"], .clinic-time[aria-pressed="true"] {
+        border-color: var(--clinic-blue);
+        background: var(--clinic-blue-soft);
+        color: var(--clinic-blue-dark);
+        box-shadow: inset 0 0 0 1px var(--clinic-blue);
+      }
+      .clinic-time:disabled {
+        border-style: dashed;
+        background: #f7f8fa;
+        color: #a4adbb;
+        cursor: not-allowed;
+      }
+      .clinic-time[data-unavailable="true"]:disabled { text-decoration: line-through; }
+      .clinic-contact {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+      }
+      .clinic-field label {
+        display: block;
+        margin-bottom: 6px;
+        color: #42516a;
+        font-size: 9px;
+        font-weight: 600;
+      }
+      .clinic-field input {
+        width: 100%;
+        min-height: 43px;
+        padding: 10px 12px;
+        border: 1px solid var(--clinic-line);
+        border-radius: 9px;
+        background: #fff;
+        color: var(--clinic-ink);
+        font-size: 11px;
+      }
+      .clinic-field input::placeholder { color: #9ba5b4; }
+      .clinic-field input[aria-invalid="true"] { border-color: #c33b42; }
+      .clinic-error {
+        min-height: 14px;
+        margin: 4px 0 0;
+        color: #b4232b;
+        font-size: 8px;
+      }
+      .clinic-summary {
+        margin-top: 18px;
+        padding: 13px 14px;
+        border: 1px solid #dfe8fb;
+        border-radius: 12px;
+        background: #f5f8ff;
+        color: #50617d;
+        font-size: 10px;
+        line-height: 1.7;
+      }
+      .clinic-summary strong { color: var(--clinic-ink); }
+      .clinic-submit {
+        width: 100%;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        min-height: 48px;
+        margin-top: 12px;
+        padding: 12px 16px;
+        border: 0;
+        border-radius: 10px;
+        background: var(--clinic-blue);
+        color: #fff;
+        cursor: pointer;
+        font-size: 11px;
+        font-weight: 700;
+        transition: background .18s ease, transform .18s ease;
+      }
+      .clinic-submit:hover { background: var(--clinic-blue-dark); transform: translateY(-1px); }
+      .clinic-disclaimer {
+        margin: 10px 0 0;
+        color: var(--clinic-muted);
+        font-size: 8px;
+        line-height: 1.6;
+        text-align: center;
+      }
+      .clinic-confirmation {
+        padding: 46px 8px 18px;
+        text-align: center;
+      }
+      .clinic-confirmation[hidden] { display: none; }
+      .clinic-confirmation-mark {
+        width: 54px;
+        height: 54px;
+        display: grid;
+        place-items: center;
+        margin: 0 auto 17px;
+        border-radius: 50%;
+        background: var(--clinic-blue-soft);
+        color: var(--clinic-blue);
+        font-size: 24px;
+      }
+      .clinic-confirmation h3 {
+        margin: 0 0 8px;
+        color: var(--clinic-ink);
+        font-size: 25px;
+      }
+      .clinic-confirmation > p {
+        max-width: 350px;
+        margin: 0 auto 18px;
+        color: var(--clinic-muted);
+        font-size: 11px;
+        line-height: 1.7;
+      }
+      .clinic-confirmation-detail {
+        padding: 14px;
+        border-radius: 11px;
+        background: #f5f8ff;
+        color: #50617d;
+        font-size: 10px;
+        line-height: 1.8;
+        text-align: left;
+      }
+      .clinic-confirmation-detail strong { color: var(--clinic-ink); }
+      .clinic-reset {
+        margin-top: 16px;
+        padding: 10px 14px;
+        border: 1px solid var(--clinic-line);
+        border-radius: 9px;
+        background: #fff;
+        color: var(--clinic-ink);
+        cursor: pointer;
+        font-size: 10px;
+        font-weight: 600;
+      }
+      @media (max-width: 480px) {
+        .clinic-demo { margin-inline: -8px; padding: 12px 8px; border-radius: 17px; }
+        .clinic-app { padding: 18px 15px; border-radius: 17px; }
+        .clinic-provider { grid-template-columns: 54px minmax(0, 1fr); gap: 11px; padding: 12px; }
+        .clinic-avatar { width: 54px; height: 54px; border-radius: 13px; }
+        .clinic-rating { grid-column: 2; grid-row: 2; margin-top: -7px; }
+        .clinic-date-options { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 5px; }
+        .clinic-date { min-height: 59px; }
+        .clinic-time-options { gap: 7px; }
+        .clinic-contact { grid-template-columns: 1fr; gap: 4px; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .clinic-app *, .clinic-app *::before, .clinic-app *::after {
+          scroll-behavior: auto !important;
+          animation-duration: .01ms !important;
+          transition-duration: .01ms !important;
+        }
+      }
+      .project-header {
+        position: sticky;
+        top: 0;
+        z-index: 5;
+        width: min(1200px, calc(100% - 48px));
+        background: rgba(243, 240, 231, .94);
+        backdrop-filter: blur(14px);
+      }
+      .project-brand { color: var(--ink); }
+      .project-header nav a {
+        padding: 9px 12px;
+        border-radius: 999px;
+        color: var(--muted);
+        font-size: 11px;
+        transition: background .2s ease, color .2s ease;
+      }
+      .project-header nav a:hover {
+        background: var(--paper-2);
+        color: var(--green);
+        text-decoration: none;
+      }
+      .project-hero { padding-block: clamp(66px, 9vw, 104px) 58px; }
+      .project-eyebrow { font-size: 10px; letter-spacing: .13em; }
+      .project-hero h1 {
+        max-width: 900px;
+        font-size: clamp(48px, 8vw, 94px);
+        line-height: .96;
+        letter-spacing: -.065em;
+      }
+      .project-lede { max-width: 700px; font-size: 16px; }
+      .project-actions { gap: 12px; margin-top: 30px; }
+      .project-button {
+        min-height: 46px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 11px;
+        padding: 12px 18px;
+        border: 1px solid var(--ink);
+        border-radius: 999px;
+        background: var(--ink);
+        box-shadow: 0 5px 16px rgba(28, 43, 39, .12);
+        color: var(--paper);
+        font-size: 12px;
+        font-weight: 600;
+        text-decoration: none;
+        transition: background .2s ease, border-color .2s ease, color .2s ease, transform .2s ease, box-shadow .2s ease;
+      }
+      .project-button:hover {
+        transform: translateY(-2px);
+        border-color: var(--green);
+        background: var(--green);
+        box-shadow: 0 8px 20px rgba(49, 95, 76, .2);
+        color: #fff;
+        text-decoration: none;
+      }
+      .project-button.secondary {
+        border-color: var(--line);
+        background: transparent;
+        box-shadow: none;
+        color: var(--ink);
+      }
+      .project-button.secondary:hover {
+        border-color: var(--green);
+        background: var(--paper-2);
+        color: var(--green);
+      }
+      .project-meta { margin-top: 48px; }
+      .project-meta dt { font-size: 9px; }
+      .project-meta dd { color: var(--ink); font-size: 12px; line-height: 1.5; }
+      .case-section { padding-block: clamp(42px, 6vw, 68px); }
+      .case-grid { align-items: start; gap: 8%; }
+      .case-label { font-size: 10px; letter-spacing: .1em; }
+      .case-copy h2 { max-width: 620px; font-size: clamp(30px, 4vw, 44px); }
+      .case-copy p, .case-copy li { font-size: 14px; line-height: 1.8; }
+      .case-copy ol, .case-copy ul { padding-left: 20px; }
+      .case-copy li + li { margin-top: 5px; }
+      .assumption-note {
+        margin-top: 22px;
+        border-radius: 0 12px 12px 0;
+        font-size: 12px;
+      }
+      .prototype-section {
+        padding: clamp(18px, 5vw, 42px);
+        border: 1px solid #e1e5dc;
+        border-radius: 22px;
+        background: #e9ebe3;
+      }
+      .prototype-heading { align-items: end; margin-bottom: 26px; }
+      .prototype-heading h2 { color: var(--ink); }
+      .prototype-heading > p { font-size: 12px; }
+      .project-footer {
+        align-items: center;
+        padding-block: 22px 30px;
+        font-size: 9px;
+      }
+      .project-footer a {
+        color: var(--green);
+        text-decoration: none;
+        transition: color .2s ease;
+      }
+      .project-footer a:hover { color: var(--ink); text-decoration: underline; }
+      @media (max-width: 720px) {
+        .project-header { width: calc(100% - 32px); }
+        .project-header nav { gap: 2px; }
+        .project-header nav a { padding: 8px; font-size: 10px; }
+        .project-hero { padding-block: 54px 38px; }
+        .project-hero h1 { font-size: clamp(44px, 12vw, 68px); }
+        .project-meta { margin-top: 34px; }
+        .project-meta dd { font-size: 11px; }
+        .case-section { padding-block: 40px; }
+        .case-grid { gap: 13px; }
+        .prototype-heading { align-items: start; }
+        .project-footer { gap: 14px; }
+      }
+      @media (max-width: 390px) {
+        .project-header { width: calc(100% - 24px); }
+        .project-brand { gap: 7px; font-size: 15px; }
+        .project-brand .brand-mark { width: 27px; height: 27px; }
+        .project-header nav a { padding: 7px 6px; font-size: 9px; }
+        .project-actions { align-items: stretch; flex-direction: column; }
+        .project-button { width: 100%; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .project-header nav a, .project-button, .project-footer a {
+          transition-duration: .01ms !important;
+        }
+      }
+      .project-header { background: rgba(255, 255, 255, .94); }
+      .appointment-hero {
+        width: min(1200px, calc(100% - 48px));
+        margin-top: 28px;
+        padding: clamp(34px, 6vw, 72px);
+        border: 1px solid #e3eaf3;
+        border-radius: 28px;
+        background: #edf2f9;
+        text-align: center;
+      }
+      .appointment-hero-copy { max-width: 720px; margin: auto; }
+      .appointment-hero .project-eyebrow {
+        width: fit-content;
+        margin: 0 auto 18px;
+        padding: 6px 11px;
+        border-radius: 999px;
+        background: #dce9ff;
+        color: #2459b9;
+        font-size: 9px;
+      }
+      .appointment-hero h1 {
+        max-width: 760px;
+        margin: 0 auto 18px;
+        font-size: clamp(48px, 7.6vw, 84px);
+        line-height: .98;
+        letter-spacing: -.065em;
+        text-wrap: balance;
+      }
+      .appointment-hero .project-lede { margin-inline: auto; }
+      .appointment-hero .project-actions { justify-content: center; }
+      .appointment-hero .project-meta {
+        margin: 40px auto 28px;
+        text-align: left;
+      }
+      .appointment-cover {
+        position: relative;
+        min-height: 340px;
+        display: grid;
+        grid-template-columns: 1fr minmax(250px, 310px) 1fr;
+        align-items: center;
+        gap: clamp(18px, 4vw, 42px);
+        overflow: hidden;
+        margin: 0;
+        padding: 30px clamp(20px, 5vw, 54px);
+        border: 1px solid rgba(228, 233, 241, .9);
+        border-radius: 24px;
+        background:
+          radial-gradient(ellipse at 50% 105%, rgba(86, 137, 226, .18), transparent 46%),
+          linear-gradient(135deg, #fff 20%, #f9fbff 100%);
+        text-align: left;
+      }
+      .appointment-cover-note {
+        position: relative;
+        z-index: 1;
+        color: #1b2b45;
+      }
+      .appointment-cover-note span {
+        display: block;
+        margin-bottom: 12px;
+        color: #3970c7;
+        font: 9px var(--mono);
+        letter-spacing: .12em;
+      }
+      .appointment-cover-note strong {
+        display: block;
+        font-size: clamp(18px, 2.5vw, 28px);
+        line-height: 1.15;
+        letter-spacing: -.04em;
+      }
+      .appointment-cover-phone {
+        position: relative;
+        z-index: 1;
+        padding: 16px;
+        border: 7px solid #1b2737;
+        border-radius: 29px;
+        background: #fff;
+        box-shadow: 0 22px 48px rgba(32, 54, 91, .2);
+        transform: rotate(-2deg);
+      }
+      .appointment-cover-status {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 18px;
+        color: #475569;
+        font: 8px var(--mono);
+      }
+      .appointment-cover-phone > small {
+        color: #3970c7;
+        font: 8px var(--mono);
+        letter-spacing: .08em;
+      }
+      .appointment-cover-phone h2 {
+        margin: 7px 0 13px;
+        color: #19263a;
+        font: 600 21px/1.05 var(--sans);
+        letter-spacing: -.05em;
+      }
+      .appointment-cover-provider {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        padding: 9px;
+        border: 1px solid #e8edf5;
+        border-radius: 12px;
+      }
+      .appointment-cover-avatar {
+        width: 35px;
+        height: 35px;
+        display: grid;
+        flex: 0 0 35px;
+        place-items: center;
+        border-radius: 10px;
+        background: #dce9ff;
+        color: #2459b9;
+        font-size: 11px;
+        font-weight: 700;
+      }
+      .appointment-cover-provider strong,
+      .appointment-cover-provider span { display: block; }
+      .appointment-cover-provider strong { color: #1b2b45; font-size: 9px; }
+      .appointment-cover-provider span { margin-top: 3px; color: #68758a; font-size: 8px; }
+      .appointment-cover-dates {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 5px;
+        margin-top: 12px;
+      }
+      .appointment-cover-dates span {
+        padding: 7px 2px;
+        border: 1px solid #e6ebf3;
+        border-radius: 8px;
+        color: #64748b;
+        font: 7px/1.6 var(--mono);
+        text-align: center;
+      }
+      .appointment-cover-dates span:first-child {
+        border-color: #2463eb;
+        background: #edf3ff;
+        color: #1748bc;
+      }
+      .appointment-cover-cta {
+        display: block;
+        margin-top: 10px;
+        padding: 9px;
+        border-radius: 9px;
+        background: #2463eb;
+        color: #fff;
+        font-size: 8px;
+        font-weight: 700;
+        text-align: center;
+      }
+      .appointment-cover figcaption {
+        position: absolute;
+        right: 18px;
+        bottom: 14px;
+        color: #7a8798;
+        font: 8px var(--mono);
+        letter-spacing: .05em;
+      }
+      @media (max-width: 720px) {
+        .appointment-hero { width: calc(100% - 32px); padding: 34px 18px 22px; }
+        .appointment-hero .project-meta { margin-block: 30px 20px; }
+        .appointment-cover {
+          min-height: 355px;
+          grid-template-columns: 1fr minmax(210px, 260px) 1fr;
+          gap: 8px;
+          padding: 22px 14px 36px;
+        }
+        .appointment-cover-note strong { font-size: 16px; }
+        .appointment-cover-note span { font-size: 7px; }
+        .appointment-cover-phone { padding: 12px; border-width: 6px; }
+      }
+      @media (max-width: 480px) {
+        .appointment-hero { width: calc(100% - 24px); margin-top: 16px; padding: 32px 14px 16px; border-radius: 22px; }
+        .appointment-hero h1 { font-size: clamp(42px, 12vw, 58px); }
+        .appointment-hero .project-meta { margin-block: 26px 18px; }
+        .appointment-cover {
+          min-height: 320px;
+          grid-template-columns: minmax(0, 1fr);
+          justify-items: center;
+          padding: 22px 14px 38px;
+        }
+        .appointment-cover-note { display: none; }
+        .appointment-cover-phone { width: min(100%, 250px); transform: rotate(-1deg); }
+        .appointment-cover figcaption { right: 10px; bottom: 10px; font-size: 7px; }
+      }
+      body {
+        background: #edf2f9;
+        color: #17243b;
+      }
+      .project-header {
+        width: 100%;
+        max-width: none;
+        padding-inline: max(24px, calc((100% - 1200px) / 2));
+        border-bottom: 1px solid #e3eaf3;
+        background: rgba(255, 255, 255, .96);
+      }
+      .project-brand {
+        color: #17243b;
+        font-family: var(--sans);
+        font-size: 16px;
+        font-weight: 700;
+      }
+      .project-brand .brand-mark {
+        border-color: #2463eb;
+        color: #2463eb;
+      }
+      .appointment-hero {
+        border-color: transparent;
+        background:
+          radial-gradient(ellipse at 50% 0%, rgba(255, 255, 255, .85), transparent 58%),
+          #edf2f9;
+      }
+      .appointment-hero h1 {
+        color: #101828;
+        font-family: var(--sans);
+        font-weight: 700;
+        letter-spacing: -.075em;
+      }
+      .appointment-hero h1 em { color: #2463eb; }
+      .appointment-hero .project-lede { color: #526176; }
+      .project-meta { border-color: #d7e0ec; }
+      .project-meta div + div { border-color: #d7e0ec; }
+      .project-meta dt { color: #64748b; }
+      .project-meta dd { color: #17243b; }
+      .case-section {
+        width: min(960px, calc(100% - 48px));
+        margin-block: 20px;
+        padding: clamp(24px, 5vw, 42px);
+        border: 1px solid #e3eaf3;
+        border-radius: 22px;
+        background: #fff;
+        box-shadow: 0 12px 35px rgba(35, 57, 91, .045);
+        transition: border-color .2s ease, box-shadow .2s ease, transform .2s ease;
+      }
+      .case-section:hover {
+        border-color: #d3def0;
+        box-shadow: 0 16px 38px rgba(35, 57, 91, .075);
+        transform: translateY(-2px);
+      }
+      .case-grid { grid-template-columns: minmax(140px, .42fr) minmax(0, 1.58fr); }
+      .case-label {
+        width: fit-content;
+        height: fit-content;
+        padding: 7px 10px;
+        border-radius: 999px;
+        background: #edf3ff;
+        color: #2459b9;
+        font-size: 9px;
+      }
+      .case-copy h2 {
+        color: #17243b;
+        font-family: var(--sans);
+        font-weight: 700;
+        letter-spacing: -.05em;
+      }
+      .case-copy p, .case-copy li { color: #526176; }
+      .case-copy strong { color: #17243b; }
+      .assumption-note {
+        border-left-color: #2463eb;
+        background: #f3f7ff;
+        color: #526176;
+      }
+      .prototype-section {
+        width: min(1040px, calc(100% - 48px));
+        border-color: #dce6f4;
+        background: #e4ecf8;
+        box-shadow: none;
+      }
+      .prototype-heading h2 {
+        color: #17243b;
+        font-family: var(--sans);
+        font-weight: 700;
+      }
+      .prototype-heading > p { color: #526176; }
+      .clinic-demo {
+        border-color: #d5e0ef;
+        background:
+          radial-gradient(ellipse at 86% 0%, rgba(36, 99, 235, .12), transparent 38%),
+          #f2f6fc;
+      }
+      .project-footer {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+        align-items: center;
+        gap: 14px;
+        width: min(960px, calc(100% - 48px));
+        margin-top: 28px;
+        padding: 18px 16px;
+        border: 1px solid #e3eaf3;
+        border-radius: 18px;
+        background: #fff;
+        color: #64748b;
+      }
+      .project-footer > span {
+        justify-self: center;
+        color: #64748b;
+        font-size: 8px;
+        text-align: center;
+      }
+      .project-footer a {
+        min-height: 42px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        padding: 9px 14px;
+        border: 1px solid #dce5f2;
+        border-radius: 999px;
+        background: #f7f9fd;
+        color: #2459b9;
+        font: 600 10px var(--sans);
+        letter-spacing: 0;
+        text-align: center;
+        text-decoration: none;
+        transition: border-color .2s ease, background .2s ease, color .2s ease, transform .2s ease;
+      }
+      .project-footer a:first-child { justify-self: start; }
+      .project-footer a:last-child { justify-self: end; }
+      .project-footer a:hover {
+        transform: translateY(-1px);
+        border-color: #2463eb;
+        background: #2463eb;
+        color: #fff;
+        text-decoration: none;
+      }
+      @media (max-width: 720px) {
+        .project-header { padding-inline: 18px; }
+        .case-section { width: calc(100% - 32px); margin-block: 14px; padding: 22px 18px; }
+        .case-grid { grid-template-columns: 1fr; gap: 12px; }
+        .prototype-section { width: calc(100% - 32px); }
+        .project-footer {
+          width: calc(100% - 32px);
+          grid-template-columns: 1fr 1fr;
+          gap: 10px;
+        }
+        .project-footer > span { grid-column: 1 / -1; grid-row: 1; }
+        .project-footer a:first-child { grid-column: 1; grid-row: 2; justify-self: stretch; }
+        .project-footer a:last-child { grid-column: 2; grid-row: 2; justify-self: stretch; }
+      }
+      @media (max-width: 390px) {
+        .project-header { padding-inline: 12px; }
+        .project-brand { font-size: 14px; }
+        .project-header nav a { padding-inline: 5px; font-size: 8px; }
+        .case-section { width: calc(100% - 24px); padding: 20px 15px; }
+        .prototype-section, .project-footer { width: calc(100% - 24px); }
+        .project-footer { padding-inline: 10px; }
+        .project-footer a { min-height: 44px; padding-inline: 8px; font-size: 9px; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .case-section { transition: none; }
+      }
+      body { background: var(--paper); color: var(--ink); }
+      .project-header {
+        position: relative;
+        top: auto;
+        width: min(1200px, calc(100% - 48px));
+        height: 70px;
+        padding: 0;
+        border-bottom: 1px solid var(--line);
+        background: var(--paper);
+        backdrop-filter: none;
+      }
+      .project-brand {
+        color: var(--ink);
+        font: 600 17px var(--serif);
+      }
+      .project-brand .brand-mark {
+        border-color: var(--green);
+        color: var(--green);
+        font: 13px var(--mono);
+      }
+      .project-header nav a { padding: 0; }
+      .project-header nav a:hover { background: transparent; }
+      .appointment-hero {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(210px, .42fr);
+        align-items: end;
+        gap: clamp(28px, 6vw, 72px);
+        width: min(1040px, calc(100% - 48px));
+        margin: 0 auto;
+        padding: 76px 0 56px;
+        border: 0;
+        border-radius: 0;
+        background: transparent;
+        text-align: left;
+      }
+      .appointment-hero-copy { max-width: 100%; margin: 0; }
+      .appointment-hero .project-eyebrow {
+        width: auto;
+        margin: 0 0 16px;
+        padding: 0;
+        border-radius: 0;
+        background: transparent;
+        color: var(--green);
+        font: 10px var(--mono);
+        letter-spacing: .11em;
+      }
+      .appointment-hero h1 {
+        max-width: 760px;
+        margin: 0 0 20px;
+        color: var(--ink);
+        font: 500 clamp(48px, 8vw, 88px)/.96 var(--serif);
+        letter-spacing: -.065em;
+        text-wrap: initial;
+      }
+      .appointment-hero h1 em { color: var(--green); }
+      .appointment-hero .project-lede { max-width: 620px; margin: 0; color: #536158; font-size: 15px; }
+      .appointment-hero .project-actions { justify-content: flex-start; margin-top: 27px; }
+      .appointment-hero-note {
+        padding: 18px 0 4px 20px;
+        border-left: 1px solid var(--line);
+      }
+      .appointment-hero-note span {
+        display: block;
+        margin-bottom: 10px;
+        color: var(--green);
+        font: 9px var(--mono);
+        letter-spacing: .1em;
+      }
+      .appointment-hero-note p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 12px;
+        line-height: 1.7;
+      }
+      .appointment-hero .project-meta {
+        grid-column: 1 / -1;
+        width: 100%;
+        margin: 20px 0 0;
+        text-align: left;
+      }
+      .appointment-cover {
+        grid-column: 1 / -1;
+        width: 100%;
+        margin-top: 20px;
+      }
+      .case-section {
+        width: min(1040px, calc(100% - 48px));
+        margin: 0 auto;
+        padding: 55px 0;
+        border: 0;
+        border-top: 1px solid var(--line);
+        border-radius: 0;
+        background: transparent;
+        box-shadow: none;
+        transition: none;
+      }
+      .case-section:hover { border-color: var(--line); box-shadow: none; transform: none; }
+      .case-grid { grid-template-columns: .65fr 1.35fr; gap: 8%; }
+      .case-label {
+        width: auto;
+        padding: 0;
+        border-radius: 0;
+        background: transparent;
+        color: var(--orange);
+        font: 9px var(--mono);
+        letter-spacing: .08em;
+      }
+      .case-copy h2 {
+        color: var(--ink);
+        font: 500 clamp(30px, 4vw, 42px)/1.05 var(--serif);
+        letter-spacing: -.04em;
+      }
+      .case-copy p, .case-copy li { color: #536158; font-size: 12px; line-height: 1.75; }
+      .case-copy strong { color: var(--ink); }
+      .assumption-note {
+        margin-top: 0;
+        padding: 15px 17px;
+        border-left: 3px solid var(--orange);
+        border-radius: 0;
+        background: var(--warm);
+        color: #574f3e;
+        font-size: 11px;
+      }
+      .prototype-section {
+        width: min(1040px, calc(100% - 48px));
+        margin: 25px auto 75px;
+        padding: 40px;
+        border: 1px solid #d3d7ca;
+        border-radius: 0;
+        background: #e6e8de;
+        box-shadow: none;
+      }
+      .prototype-heading { align-items: end; margin-bottom: 23px; }
+      .prototype-heading h2 {
+        color: var(--ink);
+        font: 500 clamp(27px, 4vw, 40px) var(--serif);
+        letter-spacing: -.04em;
+      }
+      .prototype-heading > p { color: var(--muted); font-size: 10px; }
+      .project-footer {
+        display: flex;
+        grid-template-columns: none;
+        justify-content: space-between;
+        gap: 18px;
+        width: min(1040px, calc(100% - 48px));
+        margin: 0 auto;
+        padding: 20px 0 28px;
+        border: 0;
+        border-top: 1px solid var(--line);
+        border-radius: 0;
+        background: transparent;
+        color: var(--muted);
+        font: 8px var(--mono);
+        letter-spacing: .06em;
+      }
+      .project-footer > span { justify-self: auto; color: var(--muted); font-size: inherit; }
+      .project-footer a {
+        min-height: 0;
+        display: inline;
+        padding: 0;
+        border: 0;
+        border-radius: 0;
+        background: transparent;
+        color: var(--green);
+        font: inherit;
+        text-align: inherit;
+      }
+      .project-footer a:hover {
+        transform: none;
+        border: 0;
+        background: transparent;
+        color: var(--ink);
+        text-decoration: underline;
+      }
+      @media (max-width: 720px) {
+        .project-header { width: calc(100% - 36px); height: 62px; }
+        .appointment-hero { grid-template-columns: 1fr; gap: 20px; padding: 54px 0 38px; }
+        .appointment-hero h1 { font-size: clamp(44px, 12vw, 68px); }
+        .appointment-hero-note { max-width: 420px; }
+        .appointment-hero .project-meta { grid-column: 1; margin-top: 12px; }
+        .appointment-cover { grid-column: 1; }
+        .case-section { padding: 38px 0; }
+        .case-grid { grid-template-columns: 1fr; gap: 14px; }
+        .prototype-section { padding: 18px 12px; margin: 14px auto 50px; }
+        .prototype-heading { align-items: start; flex-direction: column; gap: 8px; }
+        .project-footer { flex-wrap: wrap; font-size: 7px; }
+      }
+      @media (max-width: 390px) {
+        .project-header { width: calc(100% - 24px); }
+        .project-brand { gap: 7px; font-size: 15px; }
+        .project-brand .brand-mark { width: 27px; height: 27px; }
+        .project-header nav { gap: 9px; }
+        .project-header nav a { font-size: 8px; }
+        .project-actions { align-items: stretch; flex-direction: column; }
+        .project-button { width: 100%; }
+        .appointment-hero { width: calc(100% - 36px); }
+        .appointment-hero .project-meta { grid-template-columns: repeat(2, 1fr); margin-top: 6px; }
+        .appointment-cover { grid-template-columns: 1fr; justify-items: center; padding: 22px 14px 38px; }
+        .appointment-cover-note { display: none; }
+        .appointment-cover-phone { width: min(100%, 250px); transform: rotate(-1deg); }
+        .case-section, .prototype-section { width: calc(100% - 36px); }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .project-header nav a, .project-button, .project-footer a { transition-duration: .01ms !important; }
+      }
+      body {
+        --paper: #edf2f9;
+        --paper-2: #f7f9fd;
+        --ink: #17243b;
+        --muted: #64748b;
+        --line: #d7e0ec;
+        --green: #2463eb;
+        --green-pale: #edf3ff;
+        --orange: #2463eb;
+        --warm: #f3f7ff;
+        background: var(--paper);
+        color: var(--ink);
+        font-family: var(--sans);
+      }
+      .project-header {
+        border-color: #dce6f4;
+        background: rgba(255, 255, 255, .94);
+      }
+      .project-brand {
+        color: var(--ink);
+        font-family: var(--sans);
+        font-weight: 700;
+      }
+      .project-brand .brand-mark { border-color: var(--green); color: var(--green); }
+      .project-header nav a:hover { color: var(--green); }
+      .project-button {
+        border-color: #2463eb;
+        background: #2463eb;
+        box-shadow: 0 5px 16px rgba(36, 99, 235, .18);
+        color: #fff;
+      }
+      .project-button:hover {
+        border-color: #1748bc;
+        background: #1748bc;
+        box-shadow: 0 8px 20px rgba(36, 99, 235, .24);
+      }
+      .project-button.secondary {
+        border-color: #dce5f2;
+        background: #fff;
+        color: #2459b9;
+      }
+      .project-button.secondary:hover {
+        border-color: #2463eb;
+        background: #edf3ff;
+        color: #1748bc;
+      }
+      .appointment-hero {
+        margin-top: 24px;
+        padding: clamp(34px, 6vw, 64px);
+        border: 1px solid #dce6f4;
+        border-radius: 28px;
+        background:
+          radial-gradient(ellipse at 50% 0%, rgba(255, 255, 255, .9), transparent 60%),
+          #edf2f9;
+      }
+      .appointment-hero .project-eyebrow,
+      .appointment-hero-note span { color: #2459b9; }
+      .appointment-hero h1 {
+        color: #17243b;
+        font-family: var(--sans);
+        font-weight: 700;
+        letter-spacing: -.075em;
+      }
+      .appointment-hero h1 em { color: #2463eb; }
+      .appointment-hero .project-lede { color: #526176; }
+      .appointment-hero-note { border-color: #d7e0ec; }
+      .appointment-hero-note p { color: #526176; }
+      .project-meta, .project-meta div + div { border-color: #d7e0ec; }
+      .project-meta dt { color: #64748b; }
+      .project-meta dd { color: #17243b; }
+      .case-section {
+        width: min(1040px, calc(100% - 48px));
+        margin: 18px auto;
+        padding: clamp(24px, 4vw, 38px);
+        border: 1px solid #e3eaf3;
+        border-radius: 22px;
+        background: #fff;
+        box-shadow: 0 12px 35px rgba(35, 57, 91, .045);
+        transition: border-color .2s ease, box-shadow .2s ease, transform .2s ease;
+      }
+      .case-section:hover {
+        border-color: #d3def0;
+        box-shadow: 0 16px 38px rgba(35, 57, 91, .075);
+        transform: translateY(-2px);
+      }
+      .case-grid {
+        display: grid;
+        grid-template-columns: minmax(140px, .42fr) minmax(0, 1.58fr);
+        align-items: start;
+        gap: 8%;
+      }
+      .case-label {
+        width: fit-content;
+        height: fit-content;
+        padding: 7px 10px;
+        border-radius: 999px;
+        background: #edf3ff;
+        color: #2459b9;
+      }
+      .case-copy h2 {
+        color: #17243b;
+        font-family: var(--sans);
+        font-weight: 700;
+        letter-spacing: -.05em;
+      }
+      .case-copy p, .case-copy li { color: #526176; }
+      .case-copy strong { color: #17243b; }
+      .assumption-note {
+        border-left-color: #2463eb;
+        background: #f3f7ff;
+        color: #526176;
+      }
+      .prototype-section {
+        width: min(1040px, calc(100% - 48px));
+        margin: 25px auto 60px;
+        border: 1px solid #dce6f4;
+        border-radius: 22px;
+        background: #e4ecf8;
+      }
+      .prototype-heading h2 {
+        color: #17243b;
+        font-family: var(--sans);
+        font-weight: 700;
+      }
+      .prototype-heading > p { color: #526176; }
+      .project-footer {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+        align-items: center;
+        gap: 14px;
+        width: min(1040px, calc(100% - 48px));
+        margin: 0 auto 24px;
+        padding: 14px 16px;
+        border: 1px solid #e3eaf3;
+        border-radius: 18px;
+        background: #fff;
+        color: #64748b;
+      }
+      .project-footer > span {
+        justify-self: center;
+        color: #64748b;
+        font-size: 8px;
+        text-align: center;
+      }
+      .project-footer a {
+        min-height: 42px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 9px 14px;
+        border: 1px solid #dce5f2;
+        border-radius: 999px;
+        background: #f7f9fd;
+        color: #2459b9;
+        font: 600 10px var(--sans);
+        letter-spacing: 0;
+        text-align: center;
+        text-decoration: none;
+        transition: border-color .2s ease, background .2s ease, color .2s ease, transform .2s ease;
+      }
+      .project-footer a:first-child { justify-self: start; }
+      .project-footer a:last-child { justify-self: end; }
+      .project-footer a:hover {
+        transform: translateY(-1px);
+        border-color: #2463eb;
+        background: #2463eb;
+        color: #fff;
+        text-decoration: none;
+      }
+      .clinic-demo {
+        border-color: #d5e0ef;
+        background:
+          radial-gradient(ellipse at 86% 0%, rgba(36, 99, 235, .12), transparent 38%),
+          #f2f6fc;
+      }
+      @media (max-width: 720px) {
+        .appointment-hero { width: calc(100% - 32px); padding: 34px 18px 22px; }
+        .case-section { width: calc(100% - 32px); margin-block: 14px; padding: 22px 18px; }
+        .case-grid { grid-template-columns: 1fr; gap: 12px; }
+        .prototype-section { width: calc(100% - 32px); padding: 18px 12px; }
+        .project-footer { width: calc(100% - 32px); grid-template-columns: 1fr 1fr; gap: 10px; }
+        .project-footer > span { grid-column: 1 / -1; grid-row: 1; }
+        .project-footer a:first-child { grid-column: 1; grid-row: 2; justify-self: stretch; }
+        .project-footer a:last-child { grid-column: 2; grid-row: 2; justify-self: stretch; }
+      }
+      @media (max-width: 390px) {
+        .appointment-hero { width: calc(100% - 24px); padding: 30px 14px 18px; }
+        .case-section, .prototype-section, .project-footer { width: calc(100% - 24px); }
+        .project-footer { padding-inline: 10px; }
+        .project-footer a { min-height: 44px; padding-inline: 8px; font-size: 9px; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .case-section { transition: none; }
+      }
+    </style>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
     <header class="project-header">
-      <a class="project-brand" href="../index.html"><span class="brand-mark">F</span> Fieldnotes</a>
-      <nav aria-label="Project navigation"><a href="../index.html#work">All work</a><a href="#design">Design notes</a><a href="#demo">Prototype</a></nav>
+      <a class="project-brand" href="../index.html"><span class="brand-mark">M</span> Marcus Nicolas</a>
+      <nav aria-label="Project navigation"><a href="../index.html#work">Projects</a><a href="#design">Case study</a><a href="#demo">Prototype</a></nav>
     </header>
     <main id="main">
-      <section class="project-wrap project-hero">
-        <p class="project-eyebrow">02 / MOBILE UX · INTERACTION DESIGN</p>
-        <h1>Less effort between<br>need and <em>care.</em></h1>
-        <p class="project-lede">A mobile-first concept for booking a routine campus health appointment. The flow makes the choices visible, validates contact details clearly, and ends with a calm confirmation.</p>
-        <div class="project-actions"><a class="project-button" href="#demo">Try the booking flow <span aria-hidden="true">↓</span></a><a class="project-button secondary" href="../index.html#work">Back to selected work <span aria-hidden="true">↗</span></a></div>
-        <dl class="project-meta"><div><dt>PROJECT TYPE</dt><dd>Self-initiated concept</dd></div><div><dt>ROLE</dt><dd>UI/UX · interaction design</dd></div><div><dt>FOCUS</dt><dd>Booking · form validation</dd></div><div><dt>STATUS</dt><dd>Prototype, not user-tested</dd></div></dl>
+      <section class="project-wrap project-hero appointment-hero">
+        <div class="appointment-hero-copy">
+          <p class="project-eyebrow">02 / MOBILE UX · INTERACTION DESIGN</p>
+          <h1>Less effort between<br>need and <em>care.</em></h1>
+          <p class="project-lede">A mobile-first appointment experience designed to make choosing a clinician, finding a time, and understanding the next step feel simple.</p>
+          <div class="project-actions"><a class="project-button" href="#demo">Explore the booking flow <span aria-hidden="true">↓</span></a><a class="project-button secondary" href="../index.html#work">Back to projects <span aria-hidden="true">↗</span></a></div>
+        </div>
+        <aside class="appointment-hero-note" aria-label="Project overview">
+          <span>PROJECT 02 · MOBILE UX</span>
+          <p>A focused booking concept that makes availability, provider details, and the next step easy to understand.</p>
+        </aside>
+        <dl class="project-meta"><div><dt>PROJECT TYPE</dt><dd>Self-initiated concept</dd></div><div><dt>ROLE</dt><dd>UI/UX · interaction design</dd></div><div><dt>FOCUS</dt><dd>Appointment discovery · booking</dd></div><div><dt>STATUS</dt><dd>Interactive prototype · not user-tested</dd></div></dl>
+        <figure class="appointment-cover" aria-label="Original visual preview of the careway appointment-booking interface">
+          <div class="appointment-cover-note">
+            <span>CARE, ON YOUR TIME</span>
+            <strong>Make space<br>for feeling well.</strong>
+          </div>
+          <div class="appointment-cover-phone" aria-hidden="true">
+            <div class="appointment-cover-status"><span>9:41</span><span>●●● ▰</span></div>
+            <small>CAMPUS HEALTH · ROUTINE VISIT</small>
+            <h2>Find a time<br>for care.</h2>
+            <div class="appointment-cover-provider">
+              <span class="appointment-cover-avatar">MS</span>
+              <div><strong>Dr. Maya Santos</strong><span>General medicine</span></div>
+            </div>
+            <div class="appointment-cover-dates"><span>FRI<br>11</span><span>SAT<br>12</span><span>MON<br>14</span><span>TUE<br>15</span></div>
+            <span class="appointment-cover-cta">Choose a time <span aria-hidden="true">→</span></span>
+          </div>
+          <div class="appointment-cover-note">
+            <span>DESIGNED FOR CLARITY</span>
+            <strong>One calm step<br>at a time.</strong>
+          </div>
+          <figcaption>CAREWAY · CONCEPT PREVIEW</figcaption>
+        </figure>
       </section>
 
       <section class="project-wrap case-section" id="design">
@@ -32,7 +1278,7 @@
       </section>
 
       <section class="project-wrap case-section">
-        <div class="case-grid"><p class="case-label">02 / USER JOURNEY</p><div class="case-copy"><h2>Choose → review → confirm.</h2><ol><li>Review the service and provider.</li><li>Choose a day from the available dates.</li><li>Select an available appointment time.</li><li>Enter contact information and check the appointment summary.</li><li>Submit to see an on-screen confirmation.</li></ol><p>The prototype intentionally keeps this first version to one screen so visitors can understand the whole flow before interacting. The sequence is reflected in a four-part progress indicator.</p></div></div>
+        <div class="case-grid"><p class="case-label">02 / USER JOURNEY</p><div class="case-copy"><h2>Choose → review → confirm.</h2><ol><li>Review the service and provider.</li><li>Choose a day from the available dates.</li><li>Select an available appointment time.</li><li>Enter contact information and check the appointment summary.</li><li>Submit to see an on-screen confirmation.</li></ol><p>The choices stay together on one screen so visitors can compare availability and review contact details without moving through a multi-page flow.</p></div></div>
       </section>
 
       <section class="project-wrap case-section">
@@ -40,51 +1286,66 @@
       </section>
 
       <section class="project-wrap prototype-section" id="demo" aria-labelledby="demo-title">
-        <div class="prototype-heading"><div><p class="project-eyebrow">INTERACTIVE MOBILE CONCEPT</p><h2 id="demo-title">Book a routine visit</h2></div><p>Choose a day and time, then submit with or without contact details to see the validation and confirmation states.</p></div>
-        <div class="booking-demo-wrap">
-          <form class="booking-app" id="booking-form" novalidate>
-            <div class="booking-app-top"><span class="booking-logo">care<span>/</span>campus</span><span class="booking-step-count" id="step-count">STEP 1 OF 4</span></div>
-            <div class="booking-progress" aria-hidden="true"><span class="is-done"></span><span></span><span></span><span></span></div>
-            <div class="booking-form-content" id="booking-form-content">
-              <h2>Choose a time<br>that works for you.</h2>
-              <p class="booking-lede">Routine appointment · About 20 minutes</p>
-              <div class="provider-card"><span class="provider-avatar" aria-hidden="true">MS</span><span class="provider-info"><strong>Dr. Maya Santos</strong><span>General Medicine · Campus Health</span></span><span class="provider-rating">★ 4.9</span></div>
-
-              <p class="form-label" id="date-label">SELECT A DAY</p>
-              <div class="date-options" role="group" aria-labelledby="date-label">
-                <button class="date-option" type="button" data-date="Tue, Nov 10" aria-pressed="true"><span>TUE</span><strong>10</strong></button>
-                <button class="date-option" type="button" data-date="Wed, Nov 11" aria-pressed="false"><span>WED</span><strong>11</strong></button>
-                <button class="date-option" type="button" data-date="Thu, Nov 12" aria-pressed="false"><span>THU</span><strong>12</strong></button>
-                <button class="date-option" type="button" data-date="Fri, Nov 13" aria-pressed="false"><span>FRI</span><strong>13</strong></button>
+        <div class="prototype-heading"><div><p class="project-eyebrow">INTERACTIVE APPOINTMENT UX</p><h2 id="demo-title">Find a time for care</h2></div><p>Choose an available visit, review your details, and try the confirmation state. This is a sample interface—not a live clinic or booking service.</p></div>
+        <div class="clinic-demo">
+          <div class="clinic-app" id="clinic-app">
+            <header class="clinic-topbar">
+              <span class="clinic-brand"><span class="clinic-brand-mark" aria-hidden="true">+</span> careway</span>
+              <span class="clinic-demo-tag">DESIGN DEMO</span>
+            </header>
+            <div id="clinic-booking-content">
+              <div class="clinic-intro">
+                <p class="clinic-kicker">CAMPUS HEALTH · ROUTINE VISIT</p>
+                <h3>Book an appointment</h3>
+                <p>Choose a time that fits your day. Your visit usually takes about 20 minutes.</p>
               </div>
-              <p class="form-label" id="time-label">AVAILABLE TIMES</p>
-              <div class="time-options" role="group" aria-labelledby="time-label">
-                <button class="time-option" type="button" data-time="09:30 AM" aria-pressed="false">09:30 AM</button>
-                <button class="time-option" type="button" data-time="10:00 AM" aria-pressed="true">10:00 AM</button>
-                <button class="time-option" type="button" data-time="10:30 AM" aria-pressed="false">10:30 AM</button>
-                <button class="time-option" type="button" data-time="11:00 AM" aria-pressed="false">11:00 AM</button>
-              </div>
-
-              <label class="form-label" for="patient-name">YOUR NAME</label>
-              <input class="booking-field" id="patient-name" name="name" autocomplete="name" placeholder="e.g. Jamie Rivera" required aria-describedby="name-error">
-              <p class="field-error" id="name-error" aria-live="polite"></p>
-              <label class="form-label" for="patient-email">EMAIL FOR THE CONFIRMATION</label>
-              <input class="booking-field" id="patient-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required aria-describedby="email-error">
-              <p class="field-error" id="email-error" aria-live="polite"></p>
-
-              <div class="booking-summary" id="booking-summary" aria-live="polite">Your visit: <strong>Tue, Nov 10</strong> at <strong>10:00 AM</strong> with <strong>Dr. Maya Santos</strong>.</div>
-              <button class="booking-submit" type="submit"><span>Confirm appointment</span><span aria-hidden="true">→</span></button>
-              <p class="booking-lede" style="margin: 9px 0 0; text-align: center; font-size: 8px;">Concept only. Details stay in this browser demo and are not sent.</p>
+              <article class="clinic-provider" aria-label="Selected provider">
+                <span class="clinic-avatar" aria-hidden="true">MS</span>
+                <div>
+                  <h4>Dr. Maya Santos</h4>
+                  <p>General medicine<br>Campus Health Centre</p>
+                  <span class="clinic-provider-status">Accepting appointments</span>
+                </div>
+                <span class="clinic-rating" aria-label="Sample rating, 4.9 out of 5">★ 4.9</span>
+              </article>
+              <section class="clinic-block" aria-labelledby="clinic-date-heading">
+                <div class="clinic-block-heading"><h4 id="clinic-date-heading">Choose a date</h4><span>Next 6 available days</span></div>
+                <div class="clinic-date-options" id="clinic-date-options" role="group" aria-labelledby="clinic-date-heading"></div>
+              </section>
+              <section class="clinic-block" aria-labelledby="clinic-time-heading">
+                <div class="clinic-block-heading"><h4 id="clinic-time-heading">Available times</h4><span id="clinic-selected-date">Select a date first</span></div>
+                <div class="clinic-time-options" id="clinic-time-options" role="group" aria-labelledby="clinic-time-heading"></div>
+              </section>
+              <form id="clinic-booking-form" novalidate>
+                <section class="clinic-block" aria-labelledby="clinic-contact-heading">
+                  <div class="clinic-block-heading"><h4 id="clinic-contact-heading">Your contact details</h4><span>Required for this demo</span></div>
+                  <div class="clinic-contact">
+                    <div class="clinic-field">
+                      <label for="clinic-name">Full name</label>
+                      <input id="clinic-name" name="name" autocomplete="name" placeholder="Jamie Rivera" required aria-describedby="clinic-name-error">
+                      <p class="clinic-error" id="clinic-name-error" aria-live="polite"></p>
+                    </div>
+                    <div class="clinic-field">
+                      <label for="clinic-email">Email address</label>
+                      <input id="clinic-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required aria-describedby="clinic-email-error">
+                      <p class="clinic-error" id="clinic-email-error" aria-live="polite"></p>
+                    </div>
+                  </div>
+                </section>
+                <div class="clinic-summary" id="clinic-summary" aria-live="polite">Choose a date and time to review your visit.</div>
+                <button class="clinic-submit" type="submit"><span>Review appointment</span><span aria-hidden="true">→</span></button>
+                <p class="clinic-disclaimer">Concept only. No appointment is made, and details are not stored or sent.</p>
+              </form>
             </div>
-            <section class="booking-confirmation" id="booking-confirmation" aria-live="polite" tabindex="-1">
-              <span class="confirmation-check" aria-hidden="true">✓</span>
-              <p class="project-eyebrow">REQUEST CONFIRMED · CONCEPT</p>
-              <h2>You’re all set.</h2>
-              <p id="confirmation-greeting">Your appointment details are ready.</p>
-              <div class="confirmation-details" id="confirmation-details"></div>
-              <button class="booking-reset" id="booking-reset" type="button">Start another booking</button>
+            <section class="clinic-confirmation" id="clinic-confirmation" aria-live="polite" tabindex="-1" hidden>
+              <span class="clinic-confirmation-mark" aria-hidden="true">✓</span>
+              <p class="clinic-kicker">DEMO COMPLETE · NO BOOKING MADE</p>
+              <h3>Review complete</h3>
+              <p id="clinic-confirmation-message">Your sample appointment details are ready to review.</p>
+              <div class="clinic-confirmation-detail" id="clinic-confirmation-detail"></div>
+              <button class="clinic-reset" id="clinic-reset" type="button">Start again</button>
             </section>
-          </form>
+          </div>
         </div>
       </section>
 
@@ -92,6 +1353,168 @@
         <div class="case-grid"><p class="case-label">04 / WHAT I’D TEST NEXT</p><div class="case-copy"><h2>Test clarity, confidence, and error recovery.</h2><p>I’d ask people to book a routine visit on a phone-sized screen, then observe whether they understand the date options, know which time is selected, and can recover from a missing or mistyped email. I’d also ask what they expect to happen after confirmation.</p><p><strong>No bookings, health information, or contact details are sent by this prototype. No usability results are claimed.</strong></p></div></div>
       </section>
     </main>
-    <footer class="project-wrap project-footer"><a href="../index.html">← Fieldnotes home</a><span>FICTIONAL SERVICE · SAMPLE DATA</span><a href="../student-portal/index.html">Previous project: student portal →</a></footer>
+    <footer class="project-wrap project-footer"><a href="../index.html">← Marcus Nicolas home</a><span>FICTIONAL SERVICE · SAMPLE DATA</span><a href="../portfolio-case-study.html">Portfolio case study →</a></footer>
+    <script>
+      (() => {
+        const dateOptions = document.querySelector("#clinic-date-options");
+        const timeOptions = document.querySelector("#clinic-time-options");
+        const summary = document.querySelector("#clinic-summary");
+        const bookingForm = document.querySelector("#clinic-booking-form");
+        const bookingContent = document.querySelector("#clinic-booking-content");
+        const confirmation = document.querySelector("#clinic-confirmation");
+        const selectedDateLabel = document.querySelector("#clinic-selected-date");
+        const selectedDate = { value: null };
+        const selectedTime = { value: null };
+        const slots = ["09:00 AM", "10:30 AM", "11:30 AM", "01:00 PM", "02:30 PM", "03:30 PM"];
+        const unavailableSlots = new Set(["10:30 AM", "02:30 PM"]);
+        const nameInput = document.querySelector("#clinic-name");
+        const emailInput = document.querySelector("#clinic-email");
+        const dateFormatter = new Intl.DateTimeFormat("en", { weekday: "short", month: "short", day: "numeric" });
+        const weekdayFormatter = new Intl.DateTimeFormat("en", { weekday: "short" });
+        const monthDayFormatter = new Intl.DateTimeFormat("en", { month: "short", day: "numeric" });
+
+        function createAvailableDates() {
+          const dates = [];
+          const date = new Date();
+          date.setHours(12, 0, 0, 0);
+          date.setDate(date.getDate() + 1);
+          while (dates.length < 6) {
+            if (date.getDay() !== 0) dates.push(new Date(date));
+            date.setDate(date.getDate() + 1);
+          }
+          return dates;
+        }
+
+        function updateSummary() {
+          if (!selectedDate.value || !selectedTime.value) {
+            summary.textContent = "Choose a date and time to review your visit.";
+            return;
+          }
+          summary.replaceChildren("Your sample visit: ");
+          [selectedDate.value, selectedTime.value, "Dr. Maya Santos"].forEach((value, index) => {
+            const strong = document.createElement("strong");
+            strong.textContent = value;
+            summary.append(strong);
+            if (index < 2) summary.append(index === 0 ? " · " : " with ");
+            else summary.append(".");
+          });
+        }
+
+        function renderTimeOptions() {
+          timeOptions.replaceChildren();
+          slots.forEach((time) => {
+            const button = document.createElement("button");
+            const unavailable = unavailableSlots.has(time);
+            button.className = "clinic-time";
+            button.type = "button";
+            button.textContent = time;
+            button.dataset.unavailable = String(unavailable);
+            button.disabled = unavailable || !selectedDate.value;
+            button.setAttribute("aria-pressed", String(selectedTime.value === time));
+            if (!selectedDate.value) button.setAttribute("aria-label", `${time}, choose a date first`);
+            else if (unavailable) button.setAttribute("aria-label", `${time}, unavailable`);
+            button.addEventListener("click", () => {
+              selectedTime.value = time;
+              timeOptions.querySelectorAll(".clinic-time").forEach((option) => {
+                option.setAttribute("aria-pressed", String(option === button));
+              });
+              updateSummary();
+            });
+            timeOptions.append(button);
+          });
+        }
+
+        createAvailableDates().forEach((date, index) => {
+          const button = document.createElement("button");
+          const dateValue = dateFormatter.format(date);
+          button.className = "clinic-date";
+          button.type = "button";
+          button.dataset.date = dateValue;
+          button.setAttribute("aria-pressed", "false");
+          button.setAttribute("aria-label", `${weekdayFormatter.format(date)}, ${monthDayFormatter.format(date)}`);
+          const day = document.createElement("span");
+          day.textContent = index === 0 ? "Next" : weekdayFormatter.format(date);
+          const number = document.createElement("strong");
+          number.textContent = String(date.getDate());
+          button.append(day, number);
+          button.addEventListener("click", () => {
+            selectedDate.value = dateValue;
+            selectedTime.value = null;
+            dateOptions.querySelectorAll(".clinic-date").forEach((option) => {
+              option.setAttribute("aria-pressed", String(option === button));
+            });
+            selectedDateLabel.textContent = dateValue;
+            renderTimeOptions();
+            updateSummary();
+          });
+          dateOptions.append(button);
+        });
+
+        renderTimeOptions();
+
+        function setFieldError(input, message) {
+          const errorId = input === nameInput ? "clinic-name-error" : "clinic-email-error";
+          document.querySelector(`#${errorId}`).textContent = message;
+          input.setAttribute("aria-invalid", String(Boolean(message)));
+        }
+
+        nameInput.addEventListener("input", () => {
+          if (nameInput.getAttribute("aria-invalid") === "true" && nameInput.value.trim()) setFieldError(nameInput, "");
+        });
+        emailInput.addEventListener("input", () => {
+          if (emailInput.getAttribute("aria-invalid") !== "true") return;
+          setFieldError(emailInput, emailInput.validity.valid ? "" : "Enter a valid email address.");
+        });
+
+        bookingForm.addEventListener("submit", (event) => {
+          event.preventDefault();
+          const name = nameInput.value.trim();
+          const email = emailInput.value.trim();
+          setFieldError(nameInput, name ? "" : "Enter your name to continue.");
+          setFieldError(emailInput, emailInput.validity.valid && email ? "" : "Enter a valid email address.");
+          if (!selectedDate.value || !selectedTime.value) {
+            selectedDateLabel.textContent = "Choose a date and time first";
+            if (!selectedDate.value) dateOptions.querySelector(".clinic-date").focus();
+            else timeOptions.querySelector(".clinic-time:not(:disabled)").focus();
+            return;
+          }
+          const firstInvalid = bookingForm.querySelector("[aria-invalid='true']");
+          if (firstInvalid) {
+            firstInvalid.focus();
+            return;
+          }
+
+          document.querySelector("#clinic-confirmation-message").textContent = `Thanks, ${name}. This is a local design preview; your details were not sent.`;
+          const details = document.querySelector("#clinic-confirmation-detail");
+          details.replaceChildren();
+          [["Provider", "Dr. Maya Santos · General medicine"], ["Date", selectedDate.value], ["Time", selectedTime.value], ["Email", email]].forEach(([label, value], index) => {
+            if (index) details.append(document.createElement("br"));
+            const strong = document.createElement("strong");
+            strong.textContent = `${label}: `;
+            details.append(strong, document.createTextNode(value));
+          });
+          bookingContent.hidden = true;
+          confirmation.hidden = false;
+          confirmation.focus();
+        });
+
+        document.querySelector("#clinic-reset").addEventListener("click", () => {
+          bookingForm.reset();
+          [nameInput, emailInput].forEach((input) => {
+            input.removeAttribute("aria-invalid");
+            setFieldError(input, "");
+          });
+          selectedDate.value = null;
+          selectedTime.value = null;
+          selectedDateLabel.textContent = "Select a date first";
+          dateOptions.querySelectorAll(".clinic-date").forEach((button) => button.setAttribute("aria-pressed", "false"));
+          renderTimeOptions();
+          updateSummary();
+          confirmation.hidden = true;
+          bookingContent.hidden = false;
+          nameInput.focus();
+        });
+      })();
+    </script>
   </body>
 </html>
