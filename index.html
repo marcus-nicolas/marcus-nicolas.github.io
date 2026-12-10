@@ -99,6 +99,18 @@
           padding: 6px 9px;
         }
       }
+      @media (max-width: 650px) {
+        .profile-art {
+          height: clamp(210px, 32svh, 340px);
+          aspect-ratio: auto;
+        }
+        .profile-copy { padding: 18px 22px 40px; }
+        .profile-copy .eyebrow { margin-bottom: 10px; }
+        .profile-copy h1 { margin-bottom: 12px; }
+        .profile-role { margin-bottom: 10px; }
+        .profile-copy .hero-intro { margin-bottom: 10px; }
+        .profile-location { margin-bottom: 8px; }
+      }
     </style>
     <script src="script.js" defer></script>
   </head>
